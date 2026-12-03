@@ -1,5 +1,19 @@
 <%- include('layout/header') %>
 
+<% if (message) { %>
+<div class="alert alert-<%= message.type %> alert-dismissible fade show">
+
+  <%= message.message %>
+
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert">
+  </button>
+
+</div>
+<% } %>
+
 <div class="container mt-4">
 
   <div class="row">
@@ -172,6 +186,8 @@
 
                   <th>Estado</th>
 
+                  <th>Acciones</th>
+
                 </tr>
 
               </thead>
@@ -180,92 +196,133 @@
 
                 <% solicitudes.forEach(s => { %>
 
-                <tr>
+                    <tr>
 
-                  <td>
-                    <%= new Date(
-                      s.createdAt
-                    ).toLocaleDateString() %>
-                  </td>
+                    <td>
+                        <%= new Date(s.createdAt).toLocaleDateString() %>
+                    </td>
 
-                  <td>
-                    <%= s.solicitanteNombre %>
-                  </td>
+                    <td>
+                        <%= s.solicitanteNombre %>
+                    </td>
 
-                  <td>
-                    <%= s.categoria %>
-                  </td>
+                    <td>
+                        <%= s.categoria %>
+                    </td>
 
-                  <td>
-                    <%= s.concepto %>
-                  </td>
+                    <td>
+                        <%= s.concepto %>
+                    </td>
 
-                  <td>
-                    $<%= Number(
-                      s.montoEstimado || 0
-                    ).toFixed(2) %>
-                  </td>
+                    <td>
+                        $<%= Number(
+                        s.montoEstimado || 0
+                        ).toFixed(2) %>
+                    </td>
 
-                  <td>
+                    <td>
 
-                    <% if (
-                      s.estado === "pendiente"
-                    ) { %>
+                        <% if (s.estado === "pendiente") { %>
+                        <span class="badge bg-warning text-dark">
+                            Pendiente
+                        </span>
+                        <% } %>
 
-                      <span class="badge bg-warning text-dark">
-                        Pendiente
-                      </span>
+                        <% if (s.estado === "aprobada") { %>
+                        <span class="badge bg-success">
+                            Aprobada
+                        </span>
+                        <% } %>
 
-                    <% } %>
+                        <% if (s.estado === "rechazada") { %>
+                        <span class="badge bg-danger">
+                            Rechazada
+                        </span>
+                        <% } %>
 
-                    <% if (
-                      s.estado === "aprobada"
-                    ) { %>
+                        <% if (s.estado === "comprada") { %>
+                        <span class="badge bg-info">
+                            Comprada
+                        </span>
+                        <% } %>
 
-                      <span class="badge bg-success">
-                        Aprobada
-                      </span>
+                        <% if (s.estado === "comprobada") { %>
+                        <span class="badge bg-primary">
+                            Comprobada
+                        </span>
+                        <% } %>
 
-                    <% } %>
+                    </td>
 
-                    <% if (
-                      s.estado === "rechazada"
-                    ) { %>
+                    <td>
 
-                      <span class="badge bg-danger">
-                        Rechazada
-                      </span>
+                        <% if (
+                        (user.role === "administrador" ||
+                        user.role === "dueno") &&
+                        s.estado === "pendiente"
+                        ) { %>
 
-                    <% } %>
+                        <form
+                            action="/solicitudes/<%= s._id %>/aprobar"
+                            method="POST"
+                            style="display:inline;"
+                        >
 
-                    <% if (
-                      s.estado === "comprada"
-                    ) { %>
+                            <button
+                            type="submit"
+                            class="btn btn-success btn-sm"
+                            >
+                            ✅ Aprobar
+                            </button>
 
-                      <span class="badge bg-info">
-                        Comprada
-                      </span>
+                        </form>
 
-                    <% } %>
+                        <form
+                            action="/solicitudes/<%= s._id %>/rechazar"
+                            method="POST"
+                            style="display:inline;"
+                        >
 
-                    <% if (
-                      s.estado === "comprobada"
-                    ) { %>
+                            <button
+                            type="submit"
+                            class="btn btn-danger btn-sm"
+                            >
+                            ❌ Rechazar
+                            </button>
 
-                      <span class="badge bg-primary">
-                        Comprobada
-                      </span>
+                        </form>
 
-                    <% } %>
+                        <% } %>
 
-                  </td>
+                        <% if (s.estado === "aprobada") { %>
 
-                </tr>
+                        <span class="text-success">
+                            Aprobada por
+                            <strong>
+                            <%= s.aprobadoPorNombre %>
+                            </strong>
+                        </span>
+
+                        <% } %>
+
+                        <% if (s.estado === "rechazada") { %>
+
+                        <span class="text-danger">
+                            Rechazada por
+                            <strong>
+                            <%= s.aprobadoPorNombre %>
+                            </strong>
+                        </span>
+
+                        <% } %>
+
+                    </td>
+
+                    </tr>
 
                 <% }) %>
 
-              </tbody>
-
+                </tbody>
             </table>
 
           </div>

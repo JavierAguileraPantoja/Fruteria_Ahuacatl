@@ -750,11 +750,14 @@ router.get("/solicitudes", isAuthenticated,async (req, res) => {
               req.user._id
             );
       }
-      res.render("solicitudes",{
-        title:"Solicitudes de Compra", 
-        user: req.user,solicitudes
-        }
-      );
+      res.render("solicitudes", {
+        title: "Solicitudes de Compra",
+        user: req.user,
+        solicitudes,
+        message: req.session.message
+      });
+
+      req.session.message = null;
     } catch (error) {
       console.error(error);
       res.send("Error cargando solicitudes.");
@@ -811,6 +814,154 @@ router.post("/solicitudes", isAuthenticated, async (req, res) => {
 
 });
 
+
+//==========================================================
+// APROBAR SOLICITUD
+//==========================================================
+router.post(
+  "/solicitudes/:id/aprobar",
+  isAuthenticated,
+  async (req,res) => {
+
+    try {
+
+      await solicitudesManager.aprobarSolicitud(
+        req.params.id,
+        req.user
+      );
+
+      req.session.message = {
+        type: "success",
+        message: "Solicitud aprobada correctamente."
+      };
+
+
+      res.redirect("/solicitudes");
+
+    } catch(error){
+
+      console.error(error);
+
+      req.session.message = {
+        type: "danger",
+        message: error.message
+      };
+
+      res.redirect("/solicitudes");
+
+    }
+
+  }
+);
+
+//==========================================================
+// RECHAZAR SOLICITUD
+//==========================================================
+router.post(
+  "/solicitudes/:id/rechazar",
+  isAuthenticated,
+  async (req,res) => {
+
+    try {
+
+      await solicitudesManager.rechazarSolicitud(
+        req.params.id,
+        req.user
+      );
+
+      req.session.message = {
+        type: "warning",
+        message: "Solicitud rechazada."
+      };
+
+      res.redirect("/solicitudes");
+
+    } catch(error){
+
+      console.error(error);
+
+      req.session.message = {
+        type: "danger",
+        message: error.message
+      };
+
+      res.redirect("/solicitudes");
+
+    }
+
+  }
+);
+
+//==========================================================
+// APROBAR SOLICITUD
+//==========================================================
+router.post(
+  "/solicitudes/:id/aprobar",
+  isAuthenticated,
+  async (req, res) => {
+
+    try {
+
+      await solicitudesManager.aprobarSolicitud(
+        req.params.id,
+        req.user
+      );
+
+      req.session.message = {
+        type: "success",
+        message: "Solicitud aprobada."
+      };
+
+      res.redirect("/solicitudes");
+
+    } catch (error) {
+
+      console.error(error);
+
+      req.session.message = {
+        type: "danger",
+        message: error.message
+      };
+
+      res.redirect("/solicitudes");
+    }
+  }
+);
+//==========================================================
+// RECHAZAR SOLICITUD
+//==========================================================
+router.post(
+  "/solicitudes/:id/rechazar",
+  isAuthenticated,
+  async (req, res) => {
+
+    try {
+
+      await solicitudesManager.rechazarSolicitud(
+        req.params.id,
+        req.user
+      );
+
+      req.session.message = {
+        type: "warning",
+        message: "Solicitud rechazada."
+      };
+
+      res.redirect("/solicitudes");
+
+    } catch (error) {
+
+      console.error(error);
+
+      req.session.message = {
+        type: "danger",
+        message: error.message
+      };
+
+      res.redirect("/solicitudes");
+    }
+  }
+);
 
 
 
