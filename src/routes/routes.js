@@ -520,42 +520,46 @@ router.post("/ventas", isVendedor, async (req, res) => {
 
     if (mensajeStock) req.session.message = mensajeStock;
 
-    // PROCESAR ITEMS
-    let total = 0;
-    const itemsProcesados = items.map((i) => {
-      const p = mapaProductos[i.productId];
-      const cantidad = parseFloat(i.cantidad);
+        // PROCESAR ITEMS
+        let total = 0;
+        let gananciaTotalVenta = 0;
 
-      const precioEnviadoItem = 
-        i.precioUnitario ?? 
-        i.precio ?? 
-        i.precioVenta ?? 
-        i.precio_unitario ?? 
-        i.precioCalculado ?? 
-        i.unitPrice;
+        const itemsProcesados = items.map((i) => {
+          const p = mapaProductos[i.productId];
+          const cantidad = parseFloat(i.cantidad);
 
-      let precioUnitario;
+          const precioEnviadoItem = i.precioUnitario ?? i.precio ?? i.precioVenta ?? i.precio_unitario ?? i.precioCalculado ?? i.unitPrice;
 
-      if (precioEnviadoItem !== undefined && precioEnviadoItem !== null && !isNaN(parseFloat(precioEnviadoItem))) {
-        precioUnitario = parseFloat(precioEnviadoItem);
-      } else {
-        const basePrice = p.precio_actual && p.precio_actual > 0 ? p.precio_actual : p.precio_venta;
-        precioUnitario = determinarPrecioBackend(basePrice, cantidad, tipoCliente);
-      }
+          let precioUnitario;
+          if (precioEnviadoItem !== undefined && precioEnviadoItem !== null && !isNaN(parseFloat(precioEnviadoItem))) {
+            precioUnitario = parseFloat(precioEnviadoItem);
+          } else {
+            const basePrice = p.precio_actual && p.precio_actual > 0 ? p.precio_actual : p.precio_venta;
+            precioUnitario = determinarPrecioBackend(basePrice, cantidad, tipoCliente);
+          }
 
-      const subtotal = precioUnitario * cantidad;
-      total += subtotal;
+          // 👇 CÁLCULO DE COSTO Y GANANCIA
+          const costoEnviado = i.costoBase ?? i.costo ?? i.precio_compra;
+          const costoUnitario = (costoEnviado !== undefined && !isNaN(parseFloat(costoEnviado))) 
+            ? parseFloat(costoEnviado) : (p.precio_compra || 0); 
 
-      return {
-        productId: p._id,
-        nombre: p.nombre,
-        cantidad,
-        unidad: p.unidad,
-        precioUnitario,
-        subtotal
-      };
-    });
-    
+          const subtotal = precioUnitario * cantidad;
+          const gananciaItem = (precioUnitario - costoUnitario) * cantidad; 
+
+          total += subtotal;
+          gananciaTotalVenta += gananciaItem;
+
+          return {
+            productId: p._id,
+            nombre: p.nombre,
+            cantidad,
+            unidad: p.unidad,
+            costoUnitario, 
+            precioUnitario,
+            subtotal,
+            ganancia: gananciaItem 
+          };
+        });    
     // REGISTRO/ACTUALIZACIÓN DE CLIENTE
     if (clienteTelefono) {
         const { getClientModel } = require("../models/client");
@@ -667,6 +671,7 @@ router.post("/ventas", isVendedor, async (req, res) => {
       clienteDireccion: clienteDireccion || "Venta en mostrador",
       items: itemsProcesados,
       total,
+      gananciaTotal: gananciaTotalVenta,
       estado: "impresa",
       creadoPor: req.user.name || req.user.email,
       creadoEn: new Date()
@@ -693,8 +698,10 @@ router.post("/ventas", isVendedor, async (req, res) => {
           nombre: item.nombre,
           cantidad: item.cantidad,
           unidad: item.unidad,
+          costoUnitario: item.costoUnitario,
           precioUnitario: item.precioUnitario,
-          subtotal: item.subtotal
+          subtotal: item.subtotal,
+          ganancia: item.ganancia
         });
       }
     } catch (err) {

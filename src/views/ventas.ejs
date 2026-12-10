@@ -5,55 +5,29 @@
 %>
 
 <style>
-  body {
-    background-color: #f8fff9;
-  }
-
-  .card {
-    background-color: #e9fbe7;
-  }
-
-  .datos-cliente-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .datos-cliente-grid .campo-completo {
-    grid-column: 1 / -1;
-  }
-
+  body { background-color: #f8fff9; }
+  .card { background-color: #e9fbe7; }
+  .datos-cliente-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .datos-cliente-grid .campo-completo { grid-column: 1 / -1; }
   @media (max-width: 768px) {
-    table {
-      font-size: 0.9rem;
-    }
-
-    .datos-cliente-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .datos-cliente-grid .campo-completo {
-      grid-column: auto;
-    }
+    table { font-size: 0.9rem; }
+    .datos-cliente-grid { grid-template-columns: 1fr; }
+    .datos-cliente-grid .campo-completo { grid-column: auto; }
   }
 </style>
 
 <div class="container mt-4">
   <div class="row">
-
-    <!-- IZQUIERDA: CONTROLES DEL VENDEDOR -->
+    <!-- CONTROLES -->
     <div class="col-md-5 mb-3">
       <div class="card shadow-lg border-0 rounded-4">
         <div class="card-header bg-success text-white">
-          <h5 class="mb-0">
-            <i class="fas fa-cash-register me-2"></i>Punto de venta
-          </h5>
+          <h5 class="mb-0"><i class="fas fa-cash-register me-2"></i>Punto de venta</h5>
         </div>
-
         <div class="card-body">
           <% if (message) { %>
             <div class="alert alert-dismissible fade show alert-<%= message.type || 'info' %>" role="alert">
-              <button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+              <button class="btn-close" type="button" data-bs-dismiss="alert"></button>
               <strong><%= message.message %></strong>
             </div>
           <% } %>
@@ -61,27 +35,25 @@
           <div class="mb-3">
             <label for="tipoCliente" class="form-label">Tipo de cliente</label>
             <select id="tipoCliente" class="form-select">
-              <option value="general">General / Mostrador</option>
-              <option value="pre-mayoreo">Pre-mayoreo</option>
-              <option value="mayoreo">Mayoreo</option>
+              <option value="general">Rancho / General</option>
+              <option value="pre-mayoreo">Frutería / Pre-mayoreo</option>
+              <option value="mayoreo">Súper / Mayoreo</option>
             </select>
           </div>
 
           <div id="datosCliente" class="mb-3" hidden>
             <div class="datos-cliente-grid">
               <div class="campo-completo">
-                <label for="clienteNombre" class="form-label">Nombre del cliente</label>
+                <label class="form-label">Nombre del cliente</label>
                 <input type="text" id="clienteNombre" class="form-control" placeholder="Ej. Juan Pérez">
               </div>
-
               <div>
-                <label for="clienteTelefono" class="form-label">Teléfono</label>
-                <input type="tel" id="clienteTelefono" class="form-control" inputmode="tel" placeholder="Ej. 4451234567">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" id="clienteTelefono" class="form-control" placeholder="Ej. 4451234567">
               </div>
-
               <div>
-                <label for="clienteDireccion" class="form-label">Dirección / Entrega</label>
-                <input type="text" id="clienteDireccion" class="form-control" placeholder="Ej. Av. Hidalgo #123, Centro">
+                <label class="form-label">Dirección / Entrega</label>
+                <input type="text" id="clienteDireccion" class="form-control" placeholder="Ej. Av. Hidalgo #123">
               </div>
             </div>
           </div>
@@ -94,11 +66,12 @@
                   <option
                     value="<%= p._id || p.id %>"
                     data-nombre="<%= p.nombre || 'Sin nombre' %>"
-                    data-precio="<%= Number(p.precio_venta || 0) %>"
+                    data-costo="<%= Number(p.precio_compra || 0) %>" 
+                    data-venta="<%= Number(p.precio_actual || p.precio_venta || 0) %>"
                     data-stock="<%= Number(p.stock || 0) %>"
                     data-unidad="<%= p.unidad || 'kg' %>"
                   >
-                    <%= p.nombre || 'Sin nombre' %> - $<%= Number(p.precio_venta || 0).toFixed(2) %> / <%= p.unidad || 'kg' %> (Stock: <%= Number(p.stock || 0) %>)
+                    <%= p.nombre || 'Sin nombre' %> - $<%= Number(p.precio_actual || p.precio_venta || 0).toFixed(2) %> / <%= p.unidad || 'kg' %> (Stock: <%= Number(p.stock || 0) %>)
                   </option>
                 <% }) %>
               <% } else { %>
@@ -108,9 +81,7 @@
           </div>
 
           <div class="mb-3">
-            <label for="cantidad" class="form-label">
-              Cantidad (<span id="unidadTexto">kg</span>)
-            </label>
+            <label for="cantidad" class="form-label">Cantidad (<span id="unidadTexto">kg</span>)</label>
             <input type="number" id="cantidad" class="form-control" min="0.001" step="0.001" value="1.000">
           </div>
 
@@ -127,37 +98,25 @@
       </div>
     </div>
 
-    <!-- DERECHA: CARRITO -->
+    <!-- CARRITO -->
     <div class="col-md-7 mb-3">
       <div class="card shadow-lg border-0 rounded-4">
         <div class="card-header bg-light d-flex justify-content-between align-items-center">
           <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Cuenta del cliente</h5>
           <span class="badge bg-secondary"><%= user ? (user.name || user.username || '') : '' %></span>
         </div>
-
         <div class="card-body">
           <div class="table-responsive">
             <table class="table table-hover align-middle text-center" id="tablaVenta">
               <thead class="table-success">
-                <tr>
-                  <th>Producto</th>
-                  <th>Cant.</th>
-                  <th>Precio</th>
-                  <th>Subtotal</th>
-                  <th></th>
-                </tr>
+                <tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th>Acciones</th></tr>
               </thead>
               <tbody></tbody>
             </table>
           </div>
 
-          <div id="carritoVacio" class="text-center text-muted py-3">
-            No hay productos agregados.
-          </div>
-
-          <h3 class="text-end mt-3">
-            Total: $<span id="totalGeneral">0.00</span>
-          </h3>
+          <div id="carritoVacio" class="text-center text-muted py-3">No hay productos agregados.</div>
+          <h3 class="text-end mt-3">Total: $<span id="totalGeneral">0.00</span></h3>
 
           <form id="formVenta" action="/ventas" method="POST">
             <input type="hidden" name="tipoCliente" id="inputTipoCliente">
@@ -165,12 +124,31 @@
             <input type="hidden" name="clienteTelefono" id="inputClienteTelefono">
             <input type="hidden" name="clienteDireccion" id="inputClienteDireccion">
             <input type="hidden" name="carrito" id="inputCarrito">
-
-            <button type="submit" class="btn btn-primary w-100 mt-3" id="btnProcesar" disabled>
-              Procesar e imprimir venta
-            </button>
+            <button type="submit" class="btn btn-primary w-100 mt-3" id="btnProcesar" disabled>Procesar e imprimir venta</button>
           </form>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MINI VENTANA (MODAL) PARA PRECIO MANUAL -->
+<div class="modal fade" id="modalPrecio" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h6 class="modal-title">Precio Especial</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2">Producto: <strong id="modalNombreProd"></strong></p>
+        <label class="form-label">Nuevo Precio Unitario ($)</label>
+        <input type="number" id="inputPrecioManual" class="form-control" step="0.01" min="0">
+        <small class="text-muted">Si borras el número, vuelve al precio automático.</small>
+      </div>
+      <div class="modal-footer p-1">
+        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnGuardarPrecio">Aplicar Precio</button>
       </div>
     </div>
   </div>
@@ -183,19 +161,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const clienteNombre = document.getElementById('clienteNombre');
   const clienteTelefono = document.getElementById('clienteTelefono');
   const clienteDireccion = document.getElementById('clienteDireccion');
-
   const productoSelect = document.getElementById('productoSelect');
   const cantidadInput = document.getElementById('cantidad');
   const unidadTexto = document.getElementById('unidadTexto');
   const precioAplicado = document.getElementById('precioAplicado');
   const textoReglaPrecio = document.getElementById('textoReglaPrecio');
   const btnAgregar = document.getElementById('btnAgregar');
-
   const tablaBody = document.querySelector('#tablaVenta tbody');
   const carritoVacio = document.getElementById('carritoVacio');
   const totalGeneralSpan = document.getElementById('totalGeneral');
   const btnProcesar = document.getElementById('btnProcesar');
-
   const inputTipoCliente = document.getElementById('inputTipoCliente');
   const inputClienteNombre = document.getElementById('inputClienteNombre');
   const inputClienteTelefono = document.getElementById('inputClienteTelefono');
@@ -203,89 +178,78 @@ document.addEventListener('DOMContentLoaded', () => {
   const inputCarrito = document.getElementById('inputCarrito');
   const formVenta = document.getElementById('formVenta');
 
+  const modalPrecioEl = document.getElementById('modalPrecio');
+  const bootstrapModal = new bootstrap.Modal(modalPrecioEl);
+  const inputPrecioManual = document.getElementById('inputPrecioManual');
+  let indexEditando = -1;
   let carrito = [];
 
-  function numeroSeguro(valor) {
-    const numero = Number(valor);
-    return Number.isFinite(numero) ? numero : 0;
-  }
+  const numeroSeguro = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const redondearDinero = (v) => Math.round((numeroSeguro(v) + Number.EPSILON) * 100) / 100;
 
-  function redondearDinero(valor) {
-    return Math.round((numeroSeguro(valor) + Number.EPSILON) * 100) / 100;
-  }
+  // FÓRMULAS DEFINITIVAS + ESCALONAMIENTO POR VOLUMEN
+  function obtenerReglaPrecio(costo, venta, tipoSeleccionado, cantidad) {
+    const c = numeroSeguro(costo);
+    const v = numeroSeguro(venta);
+    const kg = numeroSeguro(cantidad);
 
-  function obtenerReglaPrecio(precioBase, cantidad, tipoSeleccionado) {
-    const base = numeroSeguro(precioBase);
-    const cantidadNumerica = numeroSeguro(cantidad);
+    // 1. Determinar el nivel base según el TIPO de cliente
+    let nivel = 1; 
+    if (tipoSeleccionado === 'pre-mayoreo') nivel = 2;
+    if (tipoSeleccionado === 'mayoreo') nivel = 3;
 
-    let multiplicador = 1;
-    let categoria = 'general';
-    let mensaje = 'Precio GENERAL aplicado.';
-
-    // El tipo seleccionado establece el beneficio mínimo del cliente.
-    if (tipoSeleccionado === 'mayoreo') {
-      multiplicador = 0.80;
-      categoria = 'mayoreo';
-      mensaje = 'Precio MAYOREO aplicado por tipo de cliente (20% de descuento).';
-    } else if (tipoSeleccionado === 'pre-mayoreo') {
-      multiplicador = 0.90;
-      categoria = 'pre-mayoreo';
-      mensaje = 'Precio PRE-MAYOREO aplicado por tipo de cliente (10% de descuento).';
+    // 2. Aplicar las reglas de escalonamiento por VOLUMEN
+    if (nivel === 1) { // Si es Rancho
+      if (kg >= 20) {
+        nivel = 3; // Pasa directo a Súper
+      } else if (kg >= 10) {
+        nivel = 2; // Pasa a Frutería
+      }
+    } else if (nivel === 2) { // Si es Frutería
+      if (kg >= 10) {
+        nivel = 3; // Pasa a Súper
+      }
     }
 
-    // La cantidad puede mejorar el precio, pero nunca reducir el beneficio existente.
-    if (cantidadNumerica >= 20 && multiplicador > 0.80) {
-      multiplicador = 0.80;
-      categoria = 'mayoreo';
-      mensaje = 'Precio MAYOREO aplicado por cantidad de 20 o más.';
-    } else if (cantidadNumerica >= 10 && multiplicador > 0.90) {
-      multiplicador = 0.90;
-      categoria = 'pre-mayoreo';
-      mensaje = 'Precio PRE-MAYOREO aplicado por cantidad de 10 a 19.999.';
+    // 3. Asignar el precio final y el mensaje según el nivel alcanzado
+    let precioFinal = v;
+    let mensaje = 'Precio RANCHO aplicado.';
+
+    if (nivel === 3) {
+      precioFinal = c + 4;
+      mensaje = 'Precio SÚPER aplicado';
+    } else if (nivel === 2) {
+      precioFinal = v - ((v - c) / 2);
+      mensaje = 'Precio FRUTERÍA aplicado';
     }
 
-    return {
-      precioUnitario: redondearDinero(base * multiplicador),
-      multiplicador,
-      categoria,
-      mensaje
+    // 4. Avisar si el precio cambió gracias al volumen
+    let nivelBase = tipoSeleccionado === 'pre-mayoreo' ? 2 : (tipoSeleccionado === 'mayoreo' ? 3 : 1);
+    if (nivel > nivelBase) {
+      mensaje += ` por volumen (${kg} kg).`;
+    } else {
+      mensaje += '.';
+    }
+
+    return { 
+      precioUnitario: redondearDinero(precioFinal), 
+      categoria: 'auto', 
+      mensaje 
     };
   }
 
-  function obtenerOpcionSeleccionada() {
-    return productoSelect && productoSelect.selectedOptions
-      ? productoSelect.selectedOptions[0]
-      : null;
-  }
-
-  function actualizarUnidad() {
-    const option = obtenerOpcionSeleccionada();
-    unidadTexto.textContent = option?.dataset.unidad || 'kg';
-  }
+  function obtenerOpcionSeleccionada() { return productoSelect && productoSelect.selectedOptions ? productoSelect.selectedOptions[0] : null; }
+  function actualizarUnidad() { const o = obtenerOpcionSeleccionada(); unidadTexto.textContent = o?.dataset.unidad || 'kg'; }
 
   function actualizarPreviewPrecio() {
-    const option = obtenerOpcionSeleccionada();
-
-    if (!option || !option.value) {
-      precioAplicado.value = '$0.00';
-      textoReglaPrecio.textContent = 'No hay un producto válido seleccionado.';
-      return;
-    }
-
+    const o = obtenerOpcionSeleccionada();
+    if (!o || !o.value) { precioAplicado.value = '$0.00'; textoReglaPrecio.textContent = 'No hay producto seleccionado.'; return; }
     const cantidad = numeroSeguro(cantidadInput.value);
-
-    if (cantidad <= 0) {
-      precioAplicado.value = '$0.00';
-      textoReglaPrecio.textContent = 'Ingresa una cantidad mayor que cero.';
-      return;
-    }
-
-    const regla = obtenerReglaPrecio(
-      option.dataset.precio,
-      cantidad,
-      tipoCliente.value
-    );
-
+    if (cantidad <= 0) { precioAplicado.value = '$0.00'; textoReglaPrecio.textContent = 'Ingresa una cantidad.'; return; }
+    
+    // Pasamos la cantidad a la regla
+    const regla = obtenerReglaPrecio(o.dataset.costo, o.dataset.venta, tipoCliente.value, cantidad);
+    
     precioAplicado.value = `$${regla.precioUnitario.toFixed(2)}`;
     textoReglaPrecio.textContent = regla.mensaje;
     actualizarUnidad();
@@ -293,196 +257,149 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function recalcularCarrito() {
     carrito = carrito.map(item => {
-      const regla = obtenerReglaPrecio(
-        item.precioBase,
-        item.cantidad,
-        tipoCliente.value
-      );
-
-      return {
-        ...item,
-        precioUnitario: regla.precioUnitario,
-        categoriaPrecio: regla.categoria,
-        subtotal: redondearDinero(item.cantidad * regla.precioUnitario)
-      };
+      if (item.precioManual) return item; 
+      // Pasamos la cantidad a la regla
+      const regla = obtenerReglaPrecio(item.costoBase, item.ventaBase, tipoCliente.value, item.cantidad);
+      return { ...item, precioUnitario: regla.precioUnitario, categoriaPrecio: regla.categoria, subtotal: redondearDinero(item.cantidad * regla.precioUnitario) };
     });
-
     renderCarrito();
   }
 
   function renderCarrito() {
     tablaBody.replaceChildren();
     let total = 0;
-
     carrito.forEach((item, index) => {
       total += item.subtotal;
-
       const tr = document.createElement('tr');
-
-      const tdProducto = document.createElement('td');
-      tdProducto.textContent = item.nombre;
-
-      const tdCantidad = document.createElement('td');
-      tdCantidad.textContent = `${item.cantidad.toFixed(3)} ${item.unidad}`;
-
+      const tdProducto = document.createElement('td'); tdProducto.textContent = item.nombre;
+      const tdCantidad = document.createElement('td'); tdCantidad.textContent = `${item.cantidad.toFixed(3)} ${item.unidad}`;
+      
       const tdPrecio = document.createElement('td');
-      tdPrecio.textContent = `$${item.precioUnitario.toFixed(2)}`;
-
-      const tdSubtotal = document.createElement('td');
-      tdSubtotal.textContent = `$${item.subtotal.toFixed(2)}`;
-
+      tdPrecio.innerHTML = item.precioManual ? `<span class="text-danger fw-bold" title="Precio modificado a mano">$${item.precioUnitario.toFixed(2)}*</span>` : `$${item.precioUnitario.toFixed(2)}`;
+      
+      const tdSubtotal = document.createElement('td'); tdSubtotal.textContent = `$${item.subtotal.toFixed(2)}`;
+      
       const tdAcciones = document.createElement('td');
-      const botonEliminar = document.createElement('button');
-      botonEliminar.type = 'button';
-      botonEliminar.className = 'btn btn-sm btn-outline-danger';
-      botonEliminar.dataset.index = String(index);
-      botonEliminar.setAttribute('aria-label', `Eliminar ${item.nombre}`);
-      botonEliminar.innerHTML = '<i class="fas fa-times"></i>';
-      tdAcciones.appendChild(botonEliminar);
+      
+      const botonEditar = document.createElement('button');
+      botonEditar.type = 'button'; 
+      botonEditar.className = 'btn btn-sm btn-outline-primary me-1'; 
+      botonEditar.innerHTML = '<i class="fas fa-pen"></i>';
+      botonEditar.title = 'Editar precio manual';
+      botonEditar.addEventListener('click', () => abrirModalPrecio(index));
 
+      const botonEliminar = document.createElement('button');
+      botonEliminar.type = 'button'; 
+      botonEliminar.className = 'btn btn-sm btn-outline-danger'; 
+      botonEliminar.innerHTML = '<i class="fas fa-times"></i>';
+      botonEliminar.addEventListener('click', () => { carrito.splice(index, 1); renderCarrito(); });
+
+      tdAcciones.append(botonEditar, botonEliminar);
       tr.append(tdProducto, tdCantidad, tdPrecio, tdSubtotal, tdAcciones);
       tablaBody.appendChild(tr);
     });
-
     totalGeneralSpan.textContent = redondearDinero(total).toFixed(2);
     inputCarrito.value = JSON.stringify(carrito);
     carritoVacio.hidden = carrito.length > 0;
     btnProcesar.disabled = carrito.length === 0;
   }
 
+  function abrirModalPrecio(index) {
+    indexEditando = index; 
+    const item = carrito[index];
+    document.getElementById('modalNombreProd').textContent = item.nombre;
+    inputPrecioManual.value = item.precioUnitario;
+    bootstrapModal.show();
+  }
+
+  document.getElementById('btnGuardarPrecio').addEventListener('click', () => {
+    if (indexEditando < 0) return;
+    const nuevoPrecio = Number(inputPrecioManual.value);
+    const item = carrito[indexEditando];
+
+    // PROTECCIÓN ANTI-PÉRDIDA
+    if (nuevoPrecio < item.costoBase) {
+      alert(`❌ ¡Alto ahí! No puedes vender a pérdida.\nEl costo de ${item.nombre} es de $${item.costoBase.toFixed(2)}.`);
+      return; 
+    }
+
+    if (nuevoPrecio > 0 && nuevoPrecio !== item.precioUnitario) {
+      item.precioUnitario = redondearDinero(nuevoPrecio);
+      item.precioManual = true; 
+      item.subtotal = redondearDinero(item.cantidad * item.precioUnitario);
+    } else {
+      item.precioManual = false;
+      // Pasamos la cantidad a la regla
+      const regla = obtenerReglaPrecio(item.costoBase, item.ventaBase, tipoCliente.value, item.cantidad);
+      item.precioUnitario = regla.precioUnitario;
+      item.subtotal = redondearDinero(item.cantidad * item.precioUnitario);
+    }
+    renderCarrito(); 
+    bootstrapModal.hide();
+  });
+
   tipoCliente.addEventListener('change', () => {
     const esGeneral = tipoCliente.value === 'general';
     datosCliente.hidden = esGeneral;
-
-    if (esGeneral) {
-      clienteNombre.value = 'Mostrador';
-      clienteTelefono.value = '';
-      clienteDireccion.value = '';
-    } else if (clienteNombre.value === 'Mostrador') {
-      clienteNombre.value = '';
-    }
-
-    actualizarPreviewPrecio();
-    recalcularCarrito();
+    if (esGeneral) { clienteNombre.value = 'Mostrador'; clienteTelefono.value = ''; clienteDireccion.value = ''; }
+    else if (clienteNombre.value === 'Mostrador') { clienteNombre.value = ''; }
+    actualizarPreviewPrecio(); recalcularCarrito();
   });
 
-  productoSelect.addEventListener('change', () => {
-    actualizarUnidad();
-    actualizarPreviewPrecio();
-  });
-
+  productoSelect.addEventListener('change', () => { actualizarUnidad(); actualizarPreviewPrecio(); });
   cantidadInput.addEventListener('input', actualizarPreviewPrecio);
-
-  tablaBody.addEventListener('click', event => {
-    const boton = event.target.closest('button[data-index]');
-    if (!boton) return;
-
-    const index = Number(boton.dataset.index);
-    if (!Number.isInteger(index) || !carrito[index]) return;
-
-    carrito.splice(index, 1);
-    renderCarrito();
-  });
 
   btnAgregar.addEventListener('click', () => {
     const option = obtenerOpcionSeleccionada();
-
-    if (!option || !option.value) {
-      alert('Selecciona un producto válido.');
-      return;
-    }
-
+    if (!option || !option.value) return alert('Selecciona un producto válido.');
     const stock = numeroSeguro(option.dataset.stock);
     const cantidadNueva = numeroSeguro(cantidadInput.value);
-    const precioBase = numeroSeguro(option.dataset.precio);
+    const costoBase = numeroSeguro(option.dataset.costo);
+    const ventaBase = numeroSeguro(option.dataset.venta);
     const unidad = option.dataset.unidad || 'kg';
     const nombre = option.dataset.nombre || 'Producto';
 
-    if (cantidadNueva <= 0) {
-      alert('Ingresa una cantidad mayor que cero.');
-      cantidadInput.focus();
-      return;
-    }
-
-    if (stock <= 0) {
-      alert(`❌ No hay stock disponible de ${nombre}.`);
-      return;
-    }
+    if (cantidadNueva <= 0) return alert('Ingresa una cantidad mayor que cero.');
+    if (stock <= 0) return alert(`❌ No hay stock disponible de ${nombre}.`);
 
     const index = carrito.findIndex(item => item.productId === option.value);
     const cantidadExistente = index >= 0 ? carrito[index].cantidad : 0;
     const cantidadAcumulada = redondearDinero(cantidadExistente + cantidadNueva);
 
-    if (cantidadAcumulada > stock) {
-      alert(`❌ No puedes vender más de lo disponible. Stock: ${stock} ${unidad}. En el carrito: ${cantidadExistente.toFixed(3)} ${unidad}.`);
-      return;
-    }
+    if (cantidadAcumulada > stock) return alert(`❌ No puedes vender más de lo disponible. Stock: ${stock}`);
 
-    const regla = obtenerReglaPrecio(
-      precioBase,
-      cantidadAcumulada,
-      tipoCliente.value
-    );
+    // Pasamos la cantidad a la regla
+    const regla = obtenerReglaPrecio(costoBase, ventaBase, tipoCliente.value, cantidadAcumulada);
 
     if (index >= 0) {
       carrito[index] = {
-        ...carrito[index],
-        cantidad: cantidadAcumulada,
-        precioBase,
-        precioUnitario: regla.precioUnitario,
+        ...carrito[index], cantidad: cantidadAcumulada, costoBase: costoBase, ventaBase: ventaBase,
+        precioUnitario: carrito[index].precioManual ? carrito[index].precioUnitario : regla.precioUnitario,
         categoriaPrecio: regla.categoria,
-        subtotal: redondearDinero(cantidadAcumulada * regla.precioUnitario)
+        subtotal: redondearDinero(cantidadAcumulada * (carrito[index].precioManual ? carrito[index].precioUnitario : regla.precioUnitario))
       };
     } else {
       carrito.push({
-        productId: option.value,
-        nombre,
-        cantidad: cantidadAcumulada,
-        unidad,
-        precioBase,
-        precioUnitario: regla.precioUnitario,
-        categoriaPrecio: regla.categoria,
-        subtotal: redondearDinero(cantidadAcumulada * regla.precioUnitario)
+        productId: option.value, nombre, cantidad: cantidadAcumulada, unidad, costoBase: costoBase, ventaBase: ventaBase,
+        precioUnitario: regla.precioUnitario, categoriaPrecio: regla.categoria, subtotal: redondearDinero(cantidadAcumulada * regla.precioUnitario), precioManual: false
       });
     }
-
-    if (stock - cantidadAcumulada <= 3) {
-      alert(`⚠️ Después de esta venta quedarían ${(stock - cantidadAcumulada).toFixed(3)} ${unidad} de ${nombre}.`);
-    }
-
-    renderCarrito();
-    actualizarPreviewPrecio();
+    renderCarrito(); actualizarPreviewPrecio();
   });
 
   formVenta.addEventListener('submit', event => {
-    if (carrito.length === 0) {
-      event.preventDefault();
-      alert('No hay productos en la venta.');
-      return;
-    }
-
+    if (carrito.length === 0) { event.preventDefault(); return alert('No hay productos en la venta.'); }
     const esGeneral = tipoCliente.value === 'general';
-
     inputTipoCliente.value = tipoCliente.value;
-    inputClienteNombre.value = esGeneral
-      ? 'Mostrador'
-      : (clienteNombre.value.trim() || 'Cliente sin nombre');
-    inputClienteTelefono.value = esGeneral
-      ? ''
-      : (clienteTelefono.value.trim() || 'Sin teléfono');
-    inputClienteDireccion.value = esGeneral
-      ? ''
-      : (clienteDireccion.value.trim() || 'Sin dirección');
+    inputClienteNombre.value = esGeneral ? 'Mostrador' : (clienteNombre.value.trim() || 'Cliente sin nombre');
+    inputClienteTelefono.value = esGeneral ? '' : (clienteTelefono.value.trim() || 'Sin teléfono');
+    inputClienteDireccion.value = esGeneral ? '' : (clienteDireccion.value.trim() || 'Sin dirección');
     inputCarrito.value = JSON.stringify(carrito);
-
-    btnProcesar.disabled = true;
-    btnProcesar.textContent = 'Procesando venta...';
+    btnProcesar.disabled = true; btnProcesar.textContent = 'Procesando venta...';
   });
 
   tipoCliente.dispatchEvent(new Event('change'));
-  actualizarUnidad();
-  actualizarPreviewPrecio();
-  renderCarrito();
+  actualizarUnidad(); actualizarPreviewPrecio(); renderCarrito();
 });
 </script>
 

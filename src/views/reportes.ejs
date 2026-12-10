@@ -96,13 +96,50 @@
       <div class="chart-wrapper"><canvas id="graficaVentas"></canvas></div>
       <div class="table-responsive mt-4 ventas-table-wrapper">
         <table id="tablaVentas" class="table table-hover align-middle">
-          <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio venta</th><th>Fecha</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Costo Unit.</th>
+              <th>Precio Venta</th>
+              <th>Ganancia</th>
+              <th>Estatus</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
           <tbody>
             <% ventasLocal.forEach(v => { %>
+              <%
+                // Calculamos la ganancia real de esta venta específica
+                const cant = Number(v.cantidad ?? v.cant ?? 0);
+                // Buscamos costoUnitario (nuevo) o costo (viejo), si no hay, asumimos 0
+                const costoU = Number(v.costoUnitario ?? v.costo ?? 0);
+                // Buscamos precioUnitario (nuevo) o precio_venta (viejo)
+                const ventaU = Number(v.precioUnitario ?? v.precio_venta ?? 0);
+                
+                const gananciaItem = (ventaU - costoU) * cant;
+                
+                // Lógica del Semáforo
+                let badgeColor = 'bg-success'; // Verde por defecto
+                let textoBadge = 'Normal';
+                
+                if (gananciaItem <= 0.1) { // Si la ganancia es 0 o negativa
+                  badgeColor = 'bg-danger'; // Rojo
+                  textoBadge = '⚠ Sin Ganancia';
+                } else if (gananciaItem < 5) { // Si la ganancia es menor a 5 pesos
+                  badgeColor = 'bg-warning text-dark'; // Amarillo
+                  textoBadge = '⚠ Margen Bajo';
+                }
+              %>
               <tr>
                 <td><%= v.producto || v.nombre || 'Sin nombre' %></td>
-                <td><%= Number(v.cantidad ?? v.cant ?? 0) %> kg/pza</td>
-                <td>$<%= dinero(v.precio_venta) %></td>
+                <td><%= cant %> kg/pza</td>
+                <td>$<%= dinero(costoU) %></td>
+                <td>$<%= dinero(ventaU) %></td>
+                <td class="fw-bold <%= gananciaItem <= 0.1 ? 'text-danger' : 'text-success' %>">
+                  $<%= dinero(gananciaItem) %>
+                </td>
+                <td><span class="badge <%= badgeColor %>"><%= textoBadge %></span></td>
                 <td><%= v.fecha || 'Hoy' %></td>
               </tr>
             <% }) %>
@@ -111,7 +148,7 @@
       </div>
     </section>
   <% } %>
-
+  
   <% if (bestLocal.length > 0) { const top10 = bestLocal.slice(0,10); %>
     <section class="report-card mb-4">
       <h2><i class="fas fa-trophy text-warning me-2"></i>Top 10 productos más vendidos</h2>
