@@ -5,6 +5,11 @@
   const datosLocal = Array.isArray(datos) ? datos : [];
   const productosLocal = Array.isArray(productos) ? productos : [];
   const mermasLocal = Array.isArray(mermasMongo) ? mermasMongo : [];
+const finanzasLocal = (typeof finanzas !== "undefined" && finanzas && !Array.isArray(finanzas))
+? finanzas
+: { totalVenta: 0, totalCosto: 0, totalMermas: 0, totalGastos: 0, utilidadBruta: 0, gananciaNeta: 0 };
+
+  const gastosLocal = Array.isArray(gastosDetalle) ? gastosDetalle : [];
   const bestRaw = typeof best !== 'undefined' ? best : null;
   const bestLocal = Array.isArray(bestRaw) ? bestRaw : (bestRaw ? [bestRaw] : []);
 
@@ -55,6 +60,7 @@
 <script id="productos-json" type="application/json"><%- jsonSeguro(productosLocal) %></script>
 <script id="best-json" type="application/json"><%- jsonSeguro(bestLocal) %></script>
 <script id="mermas-json" type="application/json"><%- jsonSeguro(mermasLocal) %></script>
+<script id="finanzas-json" type="application/json"><%- jsonSeguro(finanzasLocal) %></script>
 
 <div class="container py-5">
   <div class="text-center mb-4">
@@ -264,6 +270,109 @@
       <div class="text-center text-muted py-4"><i class="fas fa-info-circle fa-2x mb-2"></i><br>No hay registros de merma.</div>
     <% } %>
   </section>
+    <!-- ====================================================== -->
+    <!-- 💰 GANANCIA NETA DEL PATRÓN -->
+    <!-- ====================================================== -->
+    <section class="report-card mb-5" id="seccionFinanzasPatron">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
+        <div>
+          <h2 class="mb-1"><i class="fas fa-coins me-2 text-success"></i>Ganancia Neta del Periodo</h2>
+          <p class="text-muted small mb-0">
+            Ventas menos costo de mercancía, mermas y gastos operativos aprobados.
+          </p>
+        </div>
+        <span class="badge <%= finanzasLocal.gananciaNeta >= 0 ? 'bg-success' : 'bg-danger' %> fs-6">
+          <%= finanzasLocal.gananciaNeta >= 0 ? 'Ganancia' : 'Pérdida' %>: $<%= dinero(finanzasLocal.gananciaNeta) %>
+        </span>
+      </div>
+
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <div class="position-relative" style="max-width: 340px; margin: 0 auto;">
+            <canvas id="graficaFinanzasPatron" height="340"></canvas>
+            <div class="position-absolute top-50 start-50 translate-middle text-center" style="pointer-events:none;">
+              <div class="small text-muted fw-bold text-uppercase">Ganancia Neta</div>
+              <div class="fw-bold <%= finanzasLocal.gananciaNeta >= 0 ? 'text-success' : 'text-danger' %>" style="font-size: 1.35rem;">
+                $<%= dinero(finanzasLocal.gananciaNeta) %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="metric-card">
+                <div class="metric-label">VENTAS TOTALES</div>
+                <div class="metric-value text-success">$<%= dinero(finanzasLocal.totalVenta) %></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="metric-card">
+                <div class="metric-label">COSTO DE MERCANCÍA</div>
+                <div class="metric-value text-primary">$<%= dinero(finanzasLocal.totalCosto) %></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="metric-card">
+                <div class="metric-label">MERMAS DEL PERIODO</div>
+                <div class="metric-value text-danger">$<%= dinero(finanzasLocal.totalMermas) %></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="metric-card">
+                <div class="metric-label">GASTOS OPERATIVOS</div>
+                <div class="metric-value text-warning">$<%= dinero(finanzasLocal.totalGastos) %></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="metric-card bg-light">
+                <div class="metric-label">UTILIDAD BRUTA (VENTAS - COSTO)</div>
+                <div class="metric-value <%= finanzasLocal.utilidadBruta >= 0 ? 'text-success' : 'text-danger' %>">
+                  $<%= dinero(finanzasLocal.utilidadBruta) %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <% if (gastosLocal.length > 0) { %>
+        <hr>
+        <h5 class="mt-3"><i class="fas fa-file-invoice-dollar me-2"></i>Gastos aprobados en el periodo</h5>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Categoría</th>
+                <th>Concepto</th>
+                <th>Solicitante</th>
+                <th>Aprobó</th>
+                <th class="text-end">Monto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% gastosLocal.forEach(g => { %>
+                <tr>
+                  <td><%= g.fecha %></td>
+                  <td><%= g.categoria %></td>
+                  <td><%= g.concepto %></td>
+                  <td><%= g.solicitante %></td>
+                  <td><%= g.aprobadoPor %></td>
+                  <td class="text-end">$<%= dinero(g.monto) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="text-muted small mt-3 mb-0">
+          <i class="fas fa-info-circle me-1"></i>No hay gastos aprobados en este periodo.
+        </p>
+      <% } %>
+    </section>
+
 </div>
 
 <div class="fab-container">
@@ -298,6 +407,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const productosData = leerJson('productos-json');
   const bestData = leerJson('best-json');
   const mermasData = leerJson('mermas-json');
+  const finanzasRaw = leerJson('finanzas-json');
+  const finanzasData = (!Array.isArray(finanzasRaw) && finanzasRaw && typeof finanzasRaw === 'object')
+    ? finanzasRaw
+    : { totalVenta: 0, totalCosto: 0, totalMermas: 0, totalGastos: 0, gananciaNeta: 0 };
   const numero = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
   const texto = (v) => String(v ?? '').trim();
   const normalizar = (v) => texto(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -347,6 +460,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const acc = new Map();
     mermasData.forEach(m => { const p=texto(m.producto||m.nombre)||'Sin nombre'; acc.set(p,(acc.get(p)||0)+numero(m.cantidad)); });
     crearChart('graficaMermas',{type:'bar',data:{labels:[...acc.keys()],datasets:[{label:'Cantidad en merma',data:[...acc.values()],backgroundColor:'#e74c3c'}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
+      if (document.getElementById('graficaFinanzasPatron')) {
+    const vVenta = numero(finanzasData.totalVenta);
+    const vCosto = numero(finanzasData.totalCosto);
+    const vMermas = numero(finanzasData.totalMermas);
+    const vGastos = numero(finanzasData.totalGastos);
+    const vNeta = numero(finanzasData.gananciaNeta);
+
+    let labels = [];
+    let values = [];
+    let colors = [];
+
+    if (vNeta >= 0) {
+      labels = ['Costo mercancía', 'Mermas', 'Gastos', 'Ganancia neta'];
+      values = [vCosto, vMermas, vGastos, vNeta];
+      colors = ['#0d6efd', '#dc3545', '#fd7e14', '#198754'];
+    } else {
+      labels = ['Costo mercancía', 'Mermas', 'Gastos'];
+      values = [vCosto, vMermas, vGastos];
+      colors = ['#0d6efd', '#dc3545', '#fd7e14'];
+    }
+
+    crearChart('graficaFinanzasPatron', {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: values,
+          backgroundColor: colors,
+          borderColor: '#ffffff',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, font: { size: 11 } }
+          },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                const val = Number(ctx.raw) || 0;
+                const total = values.reduce((a, b) => a + b, 0) || 1;
+                const pct = ((val / total) * 100).toFixed(1);
+                return `${ctx.label}: $${val.toFixed(2)} (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
   }
 
   async function inicializarSniim() {
