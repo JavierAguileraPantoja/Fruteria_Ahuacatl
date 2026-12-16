@@ -15,7 +15,6 @@ const {
   VentaDetalleSQLite
 } = require("./venta");
 const { getProductModel } = require("./product");
-//Recien agregado
 const { getUserModel } = require("./users");
 
 // -----------------------------------------------------
@@ -121,6 +120,7 @@ async function cargarVentasRango(inicioDate, finDate, soloUsuarioEmail = null) {
         nombre: i.nombre,
         cantidad: i.cantidad,
         unidad: i.unidad,
+        costoUnitario: i.costoUnitario || 0, // 👈 CORREGIDO
         precioUnitario: i.precioUnitario,
         subtotal: i.subtotal
       }))
@@ -140,6 +140,7 @@ async function cargarVentasRango(inicioDate, finDate, soloUsuarioEmail = null) {
       nombre: i.nombre,
       cantidad: Number(i.cantidad || 0),
       unidad: i.unidad || "kg",
+      costoUnitario: Number(i.costoUnitario || 0), // 👈 CORREGIDO
       precioUnitario: Number(i.precioUnitario || 0),
       subtotal: Number(i.subtotal || (i.cantidad || 0) * (i.precioUnitario || 0))
     }))
@@ -172,7 +173,7 @@ function agruparPorProducto(ventasNormalizadas) {
 }
 
 // ======================================================================
-// 🔹 NUEVO: FUNCIONES AVANZADAS DE ANÁLISIS
+// 🔹 FUNCIONES AVANZADAS DE ANÁLISIS
 // ======================================================================
 
 // Productos más vendidos / menos vendidos
@@ -204,7 +205,8 @@ function utilidadPorProducto(ventasNormalizadas, productos) {
   ventasNormalizadas.forEach(v => {
     (v.items || []).forEach(i => {
       const prodInfo = productos.find(p => p.nombre === i.nombre);
-      const compra = prodInfo ? (prodInfo.precio_compra || 0) : 0;
+      const costoGuardado = Number(i.costoUnitario || 0);
+      const compra = costoGuardado > 0 ? costoGuardado : (prodInfo ? (prodInfo.precio_compra || 0) : 0);
 
       if (!mapa[i.nombre]) {
         mapa[i.nombre] = { producto: i.nombre, vendidos: 0, venta: 0, compra: 0 };
@@ -232,7 +234,8 @@ function utilidadPorCategoria(ventasNormalizadas, productos) {
       if (!prodInfo) return;
 
       const categoria = prodInfo.categoria || "Sin categoría";
-      const compra = prodInfo.precio_compra || 0;
+      const costoGuardado = Number(i.costoUnitario || 0);
+      const compra = costoGuardado > 0 ? costoGuardado : (prodInfo.precio_compra || 0);
 
       if (!mapa[categoria]) {
         mapa[categoria] = { categoria, vendidos: 0, venta: 0, compra: 0 };
@@ -276,7 +279,7 @@ function calcularPerdidasPorMermas(productos) {
   return { totalPerdidas, mermasDetalle };
 }
 
-// Ventas día / semana / mes (ya usas estos métodos en SQLite)
+// Ventas día / semana / mes (SQLite)
 async function ventasPorPeriodos() {
   const dia = await VentaSQLite.totalVentasDelDia();
   const semana = await VentaSQLite.totalVentasSemana();
@@ -355,7 +358,7 @@ function proyeccionCompras(ventasNormalizadas, productos) {
     });
   });
 
-  const diasBase = 7; // se asume semana como referencia
+  const diasBase = 7;
 
   return productos.map(p => {
     const vendidos = mapa[p.nombre] || 0;
@@ -384,22 +387,34 @@ exports.verReportes = async (req, res) => {
     // 1️⃣ Productos
     const productos = await Product.find();
 
-    // 2️⃣ Ventas (todas, no solo usuario, para el dashboard general)
+    // 2️⃣ Ventas
     const ventasNormalizadas = await cargarVentasRango(
       inicioDate,
       finDate,
       null
     );
 
-    // 2.1 Transformación plana para tablas de ventas
+    // 🛠 Mapa de costo actual por producto (respaldo para ventas viejas sin costoUnitario)
+    const costosProductos = {};
+    productos.forEach((p) => {
+      costosProductos[p.nombre] = Number(p.precio_compra || 0);
+    });
+
+    // 2.1 Transformación plana para tablas de ventas (CON COSTO UNITARIO)
     const ventas = ventasNormalizadas.flatMap((v) =>
-      (v.items || []).map((i) => ({
-        id: v._id,
-        producto: i.nombre,
-        cantidad: i.cantidad,
-        precio_venta: i.precioUnitario,
-        fecha: fechaISO(v.creadoEn)
-      }))
+      (v.items || []).map((i) => {
+        const costoGuardado = Number(i.costoUnitario || 0);
+        const costoFallback = costosProductos[i.nombre] || 0;
+
+        return {
+          id: v._id,
+          producto: i.nombre,
+          cantidad: i.cantidad,
+          costoUnitario: costoGuardado > 0 ? costoGuardado : costoFallback, // 👈 CORREGIDO
+          precio_venta: i.precioUnitario,
+          fecha: fechaISO(v.creadoEn)
+        };
+      })
     );
 
     // 2.2 KPIs del periodo
@@ -413,7 +428,7 @@ exports.verReportes = async (req, res) => {
       0
     );
 
-    // 3️⃣ Utilidades por producto (aprox: precio_compra actual)
+    // 3️⃣ Utilidades por producto
     const datos = [];
 
     productos.forEach((p) => {
@@ -428,8 +443,10 @@ exports.verReportes = async (req, res) => {
         (acc, v) => acc + v.cantidad * v.precio_venta,
         0
       );
-      const precioCompra = Number(p.precio_compra || 0);
-      const totalCompra = cantidadVendida * precioCompra;
+      const totalCompra = ventasProd.reduce(
+        (acc, v) => acc + v.cantidad * v.costoUnitario,
+        0
+      );
 
       datos.push({
         producto: p.nombre,
@@ -460,7 +477,7 @@ exports.verReportes = async (req, res) => {
       (p) => p.stock <= (p.minimo || 0)
     ).length;
 
-    // 6️⃣ MERMAS (product.mermas[] ya se llena en products.js)
+    // 6️⃣ MERMAS
     let mermasMongo = [];
 
     try {
@@ -493,7 +510,7 @@ exports.verReportes = async (req, res) => {
       0
     );
 
-    // 🔹 NUEVO: ANALÍTICOS AVANZADOS
+    // 🔹 ANALÍTICOS AVANZADOS
     const { masVendidos, menosVendidos } = productosMasMenosVendidos(ventasNormalizadas);
     const utilidadesDetalladas = utilidadPorProducto(ventasNormalizadas, productos);
     const utilidadesPorCategoria = utilidadPorCategoria(ventasNormalizadas, productos);
@@ -514,22 +531,18 @@ exports.verReportes = async (req, res) => {
       productos,
       best,
 
-      // DATOS DE PRECIOS SNIIM
       preciosSniim: req.preciosSniim || [],
 
-      // MERMAS
       mermasMongo,
       totalMermas,
 
-      // KPIs básicos
-      kpi_dia: totalVentasPeriodo,     // total ventas del periodo
-      kpi_semana: 0,                   // si quieres luego lo separamos
+      kpi_dia: totalVentasPeriodo,
+      kpi_semana: 0,
       kpi_mes: 0,
       kpi_total_productos: totalProductosVendidos,
       kpi_ganancias: totalGanancias,
       kpi_alertas,
 
-      // 🔹 NUEVOS DATOS AVANZADOS (para dashboard o futuro)
       masVendidos,
       menosVendidos,
       utilidadesDetalladas,
@@ -547,71 +560,47 @@ exports.verReportes = async (req, res) => {
     res.send("Error generando reportes.");
   }
 };
-// Recien agregado
 
-exports.seleccionarUsuarioCorte =
-  async (req, res) => {
-
+exports.seleccionarUsuarioCorte = async (req, res) => {
   try {
+    const User = getUserModel();
 
-    const User =
-      getUserModel();
+    const vendedores = await User.find({
+      role: {
+        $in: ["vendedor", "administrador", "dueno"]
+      },
+      activo: { $ne: false }
+    }).sort({ name: 1 });
 
-    const vendedores =
-      await User.find({
-        role: {
-          $in: [
-            "vendedor",
-            "administrador",
-            "dueno"
-          ]
-        },
-        activo: { $ne: false }
-      })
-      .sort({ name: 1 });
-    res.render(
-      "seleccionar_usuario_corte",
-      {
-        user: req.user,
-        vendedores
-      }
-    );
-
+    res.render("seleccionar_usuario_corte", {
+      user: req.user,
+      vendedores
+    });
   } catch (err) {
-
     console.error(err);
-
-    res.send(
-      "Error cargando vendedores."
-    );
+    res.send("Error cargando vendedores.");
   }
 };
+
 // ======================================================================
 // 🧾 CORTE DIARIO GENERAL
 // ======================================================================
 exports.ticketReporteDiario = async (req, res) => {
-
   try {
-
-    const { inicio, fin } =
-      obtenerRango(req);
-
+    const { inicio, fin } = obtenerRango(req);
     const inicioDate = inicio.toDate();
     const finDate = fin.toDate();
 
-    // TODAS LAS VENTAS
-    const ventasNormalizadas =
-      await cargarVentasRango(
-        inicioDate,
-        finDate,
-        null
-      );
+    const ventasNormalizadas = await cargarVentasRango(
+      inicioDate,
+      finDate,
+      null
+    );
 
-    const totalVentas =
-      ventasNormalizadas.reduce(
-        (acc, v) => acc + (v.total || 0),
-        0
-      );
+    const totalVentas = ventasNormalizadas.reduce(
+      (acc, v) => acc + (v.total || 0),
+      0
+    );
 
     let totalArticulos = 0;
 
@@ -621,29 +610,21 @@ exports.ticketReporteDiario = async (req, res) => {
       });
     });
 
-    const gananciaDia =
-      totalVentas * 0.3;
+    const gananciaDia = totalVentas * 0.3;
 
-    const agrupados =
-      agruparPorProducto(
-        ventasNormalizadas
-      );
+    const agrupados = agruparPorProducto(ventasNormalizadas);
 
-    const productosDestacados =
-      agrupados
-        .slice(0, 10)
-        .map(p => ({
-          nombre: p.producto,
-          cantidad: p.unidades
-        }));
+    const productosDestacados = agrupados
+      .slice(0, 10)
+      .map(p => ({
+        nombre: p.producto,
+        cantidad: p.unidades
+      }));
 
-    // RESUMEN POR VENDEDOR
     const vendedores = {};
 
     ventasNormalizadas.forEach(v => {
-
-      const usuario =
-        v.creadoPor || "Sin usuario";
+      const usuario = v.creadoPor || "Sin usuario";
 
       if (!vendedores[usuario]) {
         vendedores[usuario] = {
@@ -652,13 +633,11 @@ exports.ticketReporteDiario = async (req, res) => {
         };
       }
 
-      vendedores[usuario].ventas +=
-        v.total || 0;
-
+      vendedores[usuario].ventas += v.total || 0;
       vendedores[usuario].tickets++;
     });
-    const ticketsEmitidos =
-      ventasNormalizadas.length;
+
+    const ticketsEmitidos = ventasNormalizadas.length;
 
     const clientesAtendidos =
       new Set(
@@ -667,82 +646,61 @@ exports.ticketReporteDiario = async (req, res) => {
         )
       ).size;
 
-    const dineroEsperado =
-      totalVentas;
+    const dineroEsperado = totalVentas;
 
-    res.render(
-      "ticket_reporteDiary",
-      {
-        tipoReporte: "CORTE DIARIO",
-        user: req.user,
-        fechaCorte: new Date(),
-        horaCorte: new Date(),
+    res.render("ticket_reporteDiary", {
+      tipoReporte: "CORTE DIARIO",
+      user: req.user,
+      fechaCorte: new Date(),
+      horaCorte: new Date(),
 
-        totalVentas,
-        totalArticulos,
-        gananciaDia,
-        ticketsEmitidos,
-        clientesAtendidos,
-        dineroEsperado,
+      totalVentas,
+      totalArticulos,
+      gananciaDia,
+      ticketsEmitidos,
+      clientesAtendidos,
+      dineroEsperado,
 
-        productosDestacados,
+      productosDestacados,
 
-        resumenUsuarios:
-          Object.entries(vendedores)
-            .map(([usuario, datos]) => ({
-              usuario,
-              ...datos
-            }))
-            .sort(
-              (a, b) =>
-                b.ventas - a.ventas
-            )
-      }
-    );
-
+      resumenUsuarios: Object.entries(vendedores)
+        .map(([usuario, datos]) => ({
+          usuario,
+          ...datos
+        }))
+        .sort((a, b) => b.ventas - a.ventas)
+    });
   } catch (err) {
-
-    console.error(
-      "❌ Error en ticketReporteDiario:",
-      err
-    );
-
-    res.send(
-      "Error generando ticket de reporte diario."
-    );
+    console.error("❌ Error en ticketReporteDiario:", err);
+    res.send("Error generando ticket de reporte diario.");
   }
 };
-//========================================
+
+// ======================================================================
 // Corte por Usuario
-//=============================================
+// ======================================================================
 exports.reporteDiarioUsuario = async (req, res) => {
   try {
-
     const { inicio, fin } = obtenerRango(req);
-
     const inicioDate = inicio.toDate();
     const finDate = fin.toDate();
 
-    const usuario =
-      req.query.usuario ||
-      req.user.name;
+    const usuario = req.query.usuario || req.user.name;
 
-    const ventasNormalizadas =
-      await cargarVentasRango(
-        inicioDate,
-        finDate,
-        usuario
-      );
+    const ventasNormalizadas = await cargarVentasRango(
+      inicioDate,
+      finDate,
+      usuario
+    );
 
-      const ticketsEmitidos =
-        ventasNormalizadas.length;
+    const ticketsEmitidos = ventasNormalizadas.length;
 
-      const clientesAtendidos =
-        new Set(
-          ventasNormalizadas.map(
-            v => v.clienteNombre || "Mostrador"
-          )
-        ).size;
+    const clientesAtendidos =
+      new Set(
+        ventasNormalizadas.map(
+          v => v.clienteNombre || "Mostrador"
+        )
+      ).size;
 
     const totalVentas = ventasNormalizadas.reduce(
       (acc, v) => acc + (v.total || 0),
@@ -758,32 +716,12 @@ exports.reporteDiarioUsuario = async (req, res) => {
       });
     });
 
-    const agrupados =
-      agruparPorProducto(
-        ventasNormalizadas
-      );
+    const agrupados = agruparPorProducto(ventasNormalizadas);
 
-    const productosDestacados =
-      agrupados.slice(0, 10).map((p) => ({
-        nombre: p.producto,
-        cantidad: p.unidades
-      }));
-
-    console.log("================================");
-    console.log("Usuario seleccionado:", usuario);
-    console.log("Inicio:", inicioDate);
-    console.log("Fin:", finDate);
-    console.log("Ventas encontradas:", ventasNormalizadas.length);
-
-    ventasNormalizadas.slice(0, 5).forEach(v => {
-      console.log(
-        "Venta:",
-        v.creadoPor,
-        v.total
-      );
-    });
-
-    console.log("================================");  
+    const productosDestacados = agrupados.slice(0, 10).map((p) => ({
+      nombre: p.producto,
+      cantidad: p.unidades
+    }));
 
     res.render("ticket_reporteDiary", {
       tipoReporte: "CORTE DE CAJA DEL VENDEDOR",
@@ -797,25 +735,17 @@ exports.reporteDiarioUsuario = async (req, res) => {
       clientesAtendidos,
       dineroEsperado,
       gananciaDia: totalVentas * 0.3,
-      
+
       productosDestacados
     });
-
   } catch (err) {
-
-    console.error(
-      "❌ Error en reporteDiarioUsuario:",
-      err
-    );
-
-    res.send(
-      "Error generando reporte por usuario."
-    );
+    console.error("❌ Error en reporteDiarioUsuario:", err);
+    res.send("Error generando reporte por usuario.");
   }
 };
+
 // ======================================================================
 // 📄 CSV REPORTE DIARIO (POR USUARIO)
-//    GET /reportes/diario/csv
 // ======================================================================
 exports.csvReporteDiario = async (req, res) => {
   try {
@@ -879,8 +809,7 @@ exports.csvReporteDiario = async (req, res) => {
 };
 
 // ======================================================================
-// 🧾 TICKET POR PRODUCTO (KILOS VENDIDOS DEL PERIODO)
-//    GET /reportes/productos/ticket
+// 🧾 TICKET POR PRODUCTO
 // ======================================================================
 exports.ticketProductos = async (req, res) => {
   try {
@@ -888,7 +817,6 @@ exports.ticketProductos = async (req, res) => {
     const inicioDate = inicio.toDate();
     const finDate = fin.toDate();
 
-    // Ventas de todos los usuarios en el día
     const ventasNormalizadas = await cargarVentasRango(
       inicioDate,
       finDate,
@@ -910,7 +838,6 @@ exports.ticketProductos = async (req, res) => {
 
 // ======================================================================
 // 📑 PDF REPORTE DIARIO (POR USUARIO)
-//    GET /reportes/pdf
 // ======================================================================
 exports.generarPDF = async (req, res) => {
   try {
@@ -933,7 +860,6 @@ exports.generarPDF = async (req, res) => {
 
     const agrupados = agruparPorProducto(ventasNormalizadas);
 
-    // 🔹 NUEVO: cargar productos para utilidades, mermas, stock, etc.
     const Product = getProductModel();
     const productos = await Product.find();
 
@@ -954,7 +880,6 @@ exports.generarPDF = async (req, res) => {
 
     doc.pipe(res);
 
-    // ENCABEZADO
     doc.fontSize(16).text("FRUTERÍA AHUACATL", { align: "center" });
     doc.moveDown(0.3);
     doc.fontSize(12).text("REPORTE DIARIO (CORTE POR USUARIO)", {
@@ -971,7 +896,6 @@ exports.generarPDF = async (req, res) => {
     doc.text(`Total ventas (periodo): $ ${totalVentas.toFixed(2)}`);
     doc.moveDown(1);
 
-    // 🔹 RESUMEN VENTAS DÍA / SEMANA / MES
     doc.fontSize(12).text("Resumen de ventas:", { underline: true });
     doc.moveDown(0.3);
     doc.fontSize(10).text(`Hoy:          $ ${periodos.dia.toFixed(2)}`);
@@ -979,7 +903,6 @@ exports.generarPDF = async (req, res) => {
     doc.text(`Este mes:       $ ${periodos.mes.toFixed(2)}`);
     doc.moveDown(1);
 
-    // 🔹 COMPARATIVA DE PERIODOS
     doc.fontSize(12).text("Comparación con periodo anterior:", { underline: true });
     doc.moveDown(0.3);
     doc.fontSize(10).text(`Periodo actual:   $ ${comparativa.totalActual.toFixed(2)}`);
@@ -987,7 +910,6 @@ exports.generarPDF = async (req, res) => {
     doc.text(`Diferencia:       $ ${comparativa.diferencia.toFixed(2)}`);
     doc.moveDown(1);
 
-    // 🔹 UTILIDAD POR CATEGORÍA
     doc.fontSize(12).text("Utilidad por categoría:", { underline: true });
     doc.moveDown(0.3);
     doc.fontSize(10);
@@ -1000,7 +922,6 @@ exports.generarPDF = async (req, res) => {
     });
     doc.moveDown(1);
 
-    // 🔹 MERMAS Y PÉRDIDAS
     doc.fontSize(12).text("Mermas y pérdidas:", { underline: true });
     doc.moveDown(0.3);
     doc.fontSize(10).text(
@@ -1008,7 +929,6 @@ exports.generarPDF = async (req, res) => {
     );
     doc.moveDown(1);
 
-    // 🔹 STOCK CRÍTICO
     doc.fontSize(12).text("Productos con stock crítico:", { underline: true });
     doc.moveDown(0.3);
     doc.fontSize(10);
@@ -1019,7 +939,6 @@ exports.generarPDF = async (req, res) => {
     });
     doc.moveDown(1);
 
-    // 🔹 TOP MÁS VENDIDOS (kg)
     doc.fontSize(12).text("Top productos más vendidos (kg):", { underline: true });
     doc.moveDown(0.3);
     doc.fontSize(10);
@@ -1028,7 +947,6 @@ exports.generarPDF = async (req, res) => {
     });
     doc.moveDown(1);
 
-    // 🔹 LISTA DE PRODUCTOS VENDIDOS DETALLADOS (LO QUE YA TENÍAS)
     doc.fontSize(12).text("Detalle de productos vendidos:", { underline: true });
     doc.moveDown(0.5);
 
@@ -1050,7 +968,6 @@ exports.generarPDF = async (req, res) => {
 
 // ======================================================================
 // 📊 EXCEL REPORTE DIARIO (POR USUARIO)
-//    GET /reportes/excel
 // ======================================================================
 exports.generarExcel = async (req, res) => {
   try {
@@ -1114,35 +1031,27 @@ exports.generarExcel = async (req, res) => {
 };
 
 // ======================================================================
-// 🔁 RUTAS AUXILIARES (usan la misma vista 'reportes')
+// 🔁 RUTAS AUXILIARES
 // ======================================================================
 
-
-
-// /reportes/diario
 exports.reporteDiario = async (req, res) => {
   req.query.periodo = "hoy";
   return exports.verReportes(req, res);
 };
 
-// /reportes/semanal
 exports.reporteSemanal = async (req, res) => {
   req.query.periodo = "semana";
   return exports.verReportes(req, res);
 };
 
-// /reportes/producto-mas-vendido
 exports.productoMasVendido = async (req, res) => {
   return exports.verReportes(req, res);
 };
 
-// /reportes/utilidades
 exports.utilidades = async (req, res) => {
   return exports.verReportes(req, res);
 };
 
-// /reportes/stock
 exports.stock = async (req, res) => {
   return exports.verReportes(req, res);
 };
-
