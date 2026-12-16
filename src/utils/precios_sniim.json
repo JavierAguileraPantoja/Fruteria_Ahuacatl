@@ -257978,5 +257978,2995 @@
     "precioMinimo": 133,
     "precioMaximo": 137,
     "precioFrecuente": 135
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Aguacate Hass",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 31,
+    "precioMaximo": 35,
+    "precioFrecuente": 33
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Aguacate Hass",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 31,
+    "precioMaximo": 35,
+    "precioFrecuente": 33
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Aguacate Hass",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 31,
+    "precioMaximo": 35,
+    "precioFrecuente": 33
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Aguacate Hass",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 31,
+    "precioMaximo": 35,
+    "precioFrecuente": 33
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Aguacate Hass",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 31,
+    "precioMaximo": 35,
+    "precioFrecuente": 33
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Fresa",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 48,
+    "precioMaximo": 52,
+    "precioFrecuente": 50
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Fresa",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 48,
+    "precioMaximo": 52,
+    "precioFrecuente": 50
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Fresa",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 48,
+    "precioMaximo": 52,
+    "precioFrecuente": 50
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Fresa",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 48,
+    "precioMaximo": 52,
+    "precioFrecuente": 50
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Fresa",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 48,
+    "precioMaximo": 52,
+    "precioFrecuente": 50
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Caja de 19 kg.",
+    "origen": "Colima",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 15 kg.",
+    "origen": "Michoacán",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Caja de 19 kg.",
+    "origen": "Colima",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 15 kg.",
+    "origen": "Michoacán",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Caja de 19 kg.",
+    "origen": "Colima",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 15 kg.",
+    "origen": "Michoacán",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Caja de 19 kg.",
+    "origen": "Colima",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 15 kg.",
+    "origen": "Michoacán",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Caja de 19 kg.",
+    "origen": "Colima",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Limón c/semilla # 5",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 15 kg.",
+    "origen": "Michoacán",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Manzana Golden Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Manzana Golden Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Manzana Golden Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Manzana Golden Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Manzana Golden Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Manzana Red Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 898,
+    "precioMaximo": 902,
+    "precioFrecuente": 900
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Manzana Red Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 898,
+    "precioMaximo": 905,
+    "precioFrecuente": 900
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Manzana Red Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 898,
+    "precioMaximo": 905,
+    "precioFrecuente": 900
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Manzana Red Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 898,
+    "precioMaximo": 905,
+    "precioFrecuente": 900
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Manzana Red Delicious",
+    "calidad": "Primera",
+    "presentacion": "Caja de 18 kg.",
+    "origen": "Importación",
+    "precioMinimo": 898,
+    "precioMaximo": 902,
+    "precioFrecuente": 900
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Naranja March chica",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Nuevo León",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Naranja March chica",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Nuevo León",
+    "precioMinimo": 11,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Naranja March chica",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Nuevo León",
+    "precioMinimo": 11,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Naranja March chica",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Nuevo León",
+    "precioMinimo": 11,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Naranja March chica",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Nuevo León",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Papaya Maradol",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Papaya Maradol",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Papaya Maradol",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Papaya Maradol",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Papaya Maradol",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Michoacán",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Piña mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Oaxaca",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Piña mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Oaxaca",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Piña mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Oaxaca",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Piña mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Oaxaca",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Piña mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Oaxaca",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Plátano Tabasco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tabasco",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Plátano Tabasco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tabasco",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Plátano Tabasco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tabasco",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Plátano Tabasco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tabasco",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Plátano Tabasco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tabasco",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Toronja Roja",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Toronja Roja",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Toronja Roja",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Toronja Roja",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Toronja Roja",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Caña",
+    "calidad": "Primera",
+    "presentacion": "Rollo de 20 pzas.",
+    "origen": "Veracruz",
+    "precioMinimo": 248,
+    "precioMaximo": 252,
+    "precioFrecuente": 250
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Caña",
+    "calidad": "Primera",
+    "presentacion": "Rollo de 20 pzas.",
+    "origen": "Veracruz",
+    "precioMinimo": 248,
+    "precioMaximo": 252,
+    "precioFrecuente": 250
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Caña",
+    "calidad": "Primera",
+    "presentacion": "Rollo de 20 pzas.",
+    "origen": "Veracruz",
+    "precioMinimo": 248,
+    "precioMaximo": 252,
+    "precioFrecuente": 250
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Caña",
+    "calidad": "Primera",
+    "presentacion": "Rollo de 20 pzas.",
+    "origen": "Veracruz",
+    "precioMinimo": 248,
+    "precioMaximo": 252,
+    "precioFrecuente": 250
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Caña",
+    "calidad": "Primera",
+    "presentacion": "Rollo de 20 pzas.",
+    "origen": "Veracruz",
+    "precioMinimo": 248,
+    "precioMaximo": 252,
+    "precioFrecuente": 250
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Coco",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Colima",
+    "precioMinimo": 28,
+    "precioMaximo": 33,
+    "precioFrecuente": 31
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Coco",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Colima",
+    "precioMinimo": 28,
+    "precioMaximo": 33,
+    "precioFrecuente": 31
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Coco",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Colima",
+    "precioMinimo": 28,
+    "precioMaximo": 33,
+    "precioFrecuente": 31
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Coco",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Colima",
+    "precioMinimo": 28,
+    "precioMaximo": 33,
+    "precioFrecuente": 31
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Coco",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Colima",
+    "precioMinimo": 28,
+    "precioMaximo": 33,
+    "precioFrecuente": 31
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Guayaba",
+    "calidad": "Primera",
+    "presentacion": "Caja de 10 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 148,
+    "precioMaximo": 152,
+    "precioFrecuente": 150
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Guayaba",
+    "calidad": "Primera",
+    "presentacion": "Caja de 10 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 148,
+    "precioMaximo": 152,
+    "precioFrecuente": 150
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Guayaba",
+    "calidad": "Primera",
+    "presentacion": "Caja de 10 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 148,
+    "precioMaximo": 152,
+    "precioFrecuente": 150
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Guayaba",
+    "calidad": "Primera",
+    "presentacion": "Caja de 10 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 148,
+    "precioMaximo": 152,
+    "precioFrecuente": 150
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Guayaba",
+    "calidad": "Primera",
+    "presentacion": "Caja de 10 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 148,
+    "precioMaximo": 152,
+    "precioFrecuente": 150
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Mandarina",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Mandarina",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Mandarina",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Mandarina",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Mandarina",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Tamaulipas",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Tuna Blanca",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 313,
+    "precioMaximo": 317,
+    "precioFrecuente": 315
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Tuna Blanca",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 313,
+    "precioMaximo": 317,
+    "precioFrecuente": 315
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Tuna Blanca",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 313,
+    "precioMaximo": 317,
+    "precioFrecuente": 315
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Tuna Blanca",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 313,
+    "precioMaximo": 317,
+    "precioFrecuente": 315
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Tuna Blanca",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 313,
+    "precioMaximo": 317,
+    "precioFrecuente": 315
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Uva Globo",
+    "calidad": "Primera",
+    "presentacion": "Caja de 8 kg.",
+    "origen": "Importación",
+    "precioMinimo": 598,
+    "precioMaximo": 605,
+    "precioFrecuente": 600
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Uva Globo",
+    "calidad": "Primera",
+    "presentacion": "Caja de 8 kg.",
+    "origen": "Importación",
+    "precioMinimo": 598,
+    "precioMaximo": 605,
+    "precioFrecuente": 600
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Uva Globo",
+    "calidad": "Primera",
+    "presentacion": "Caja de 8 kg.",
+    "origen": "Importación",
+    "precioMinimo": 598,
+    "precioMaximo": 605,
+    "precioFrecuente": 600
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Uva Globo",
+    "calidad": "Primera",
+    "presentacion": "Caja de 8 kg.",
+    "origen": "Importación",
+    "precioMinimo": 598,
+    "precioMaximo": 605,
+    "precioFrecuente": 600
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Uva Globo",
+    "calidad": "Primera",
+    "presentacion": "Caja de 8 kg.",
+    "origen": "Importación",
+    "precioMinimo": 598,
+    "precioMaximo": 605,
+    "precioFrecuente": 600
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Ajo Blanco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 98,
+    "precioMaximo": 102,
+    "precioFrecuente": 100
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Ajo Blanco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 98,
+    "precioMaximo": 102,
+    "precioFrecuente": 100
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Ajo Morado",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 93,
+    "precioMaximo": 97,
+    "precioFrecuente": 95
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Ajo Morado",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 93,
+    "precioMaximo": 97,
+    "precioFrecuente": 95
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Ajo Morado",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 93,
+    "precioMaximo": 97,
+    "precioFrecuente": 95
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Ajo Morado",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 93,
+    "precioMaximo": 97,
+    "precioFrecuente": 95
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Ajo Morado",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 93,
+    "precioMaximo": 97,
+    "precioFrecuente": 95
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Apio",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 298,
+    "precioMaximo": 305,
+    "precioFrecuente": 300
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Apio",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 298,
+    "precioMaximo": 305,
+    "precioFrecuente": 300
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Apio",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 298,
+    "precioMaximo": 305,
+    "precioFrecuente": 300
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Apio",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 298,
+    "precioMaximo": 305,
+    "precioFrecuente": 300
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Apio",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 298,
+    "precioMaximo": 305,
+    "precioFrecuente": 300
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Berenjena",
+    "calidad": "Primera",
+    "presentacion": "Caja de 10 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 178,
+    "precioMaximo": 182,
+    "precioFrecuente": 180
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Berenjena",
+    "calidad": "Primera",
+    "presentacion": "Caja de 10 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 178,
+    "precioMaximo": 182,
+    "precioFrecuente": 180
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Brócoli",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Brócoli",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 9,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Brócoli",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 9,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Brócoli",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 9,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Brócoli",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 50,
+    "precioMaximo": 54,
+    "precioFrecuente": 52
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 35,
+    "precioMaximo": 39,
+    "precioFrecuente": 37
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 50,
+    "precioMaximo": 54,
+    "precioFrecuente": 52
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 35,
+    "precioMaximo": 39,
+    "precioFrecuente": 37
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 50,
+    "precioMaximo": 54,
+    "precioFrecuente": 52
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 35,
+    "precioMaximo": 39,
+    "precioFrecuente": 37
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 50,
+    "precioMaximo": 54,
+    "precioFrecuente": 52
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 35,
+    "precioMaximo": 39,
+    "precioFrecuente": 37
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 50,
+    "precioMaximo": 54,
+    "precioFrecuente": 52
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Cacahuate",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 35,
+    "precioMaximo": 39,
+    "precioFrecuente": 37
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Calabacita Italiana",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Jalisco",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Calabacita Italiana",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Jalisco",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Calabacita Italiana",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Jalisco",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Calabacita Italiana",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Jalisco",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Calabacita Italiana",
+    "calidad": "Primera",
+    "presentacion": "Caja de 15 kg.",
+    "origen": "Jalisco",
+    "precioMinimo": 448,
+    "precioMaximo": 452,
+    "precioFrecuente": 450
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Cebolla Bola grande",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Cebolla Bola grande",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 9,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Cebolla Bola grande",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 9,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Cebolla Bola grande",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 9,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Cebolla Bola grande",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 10,
+    "precioMaximo": 14,
+    "precioFrecuente": 12
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Col mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Col mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Col mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Col mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Col mediana",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Coliflor mediana",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Coliflor mediana",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Coliflor mediana",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Coliflor mediana",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Coliflor mediana",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chayote",
+    "calidad": "Primera",
+    "presentacion": "Caja de 20 kg.",
+    "origen": "Veracruz",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chayote",
+    "calidad": "Primera",
+    "presentacion": "Caja de 20 kg.",
+    "origen": "Veracruz",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chayote",
+    "calidad": "Primera",
+    "presentacion": "Caja de 20 kg.",
+    "origen": "Veracruz",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chayote",
+    "calidad": "Primera",
+    "presentacion": "Caja de 20 kg.",
+    "origen": "Veracruz",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chayote",
+    "calidad": "Primera",
+    "presentacion": "Caja de 20 kg.",
+    "origen": "Veracruz",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chícharo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Morelos",
+    "precioMinimo": 53,
+    "precioMaximo": 57,
+    "precioFrecuente": 55
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chícharo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Morelos",
+    "precioMinimo": 53,
+    "precioMaximo": 57,
+    "precioFrecuente": 55
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chícharo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Morelos",
+    "precioMinimo": 53,
+    "precioMaximo": 57,
+    "precioFrecuente": 55
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chícharo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Morelos",
+    "precioMinimo": 53,
+    "precioMaximo": 57,
+    "precioFrecuente": 55
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chícharo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Morelos",
+    "precioMinimo": 53,
+    "precioMaximo": 57,
+    "precioFrecuente": 55
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Anaheim",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Anaheim",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Anaheim",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Anaheim",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Anaheim",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Caloro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Caloro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Caloro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Caloro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Caloro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Chilaca",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Chilaca",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Chilaca",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Chilaca",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Chilaca",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Húngaro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Húngaro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Húngaro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Húngaro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Húngaro",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Jalapeño",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Jalapeño",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Jalapeño",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Jalapeño",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Jalapeño",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 24,
+    "precioMaximo": 28,
+    "precioFrecuente": 26
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Pimiento morrón",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 46,
+    "precioMaximo": 50,
+    "precioFrecuente": 48
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Pimiento morrón",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 46,
+    "precioMaximo": 50,
+    "precioFrecuente": 48
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Pimiento morrón",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 46,
+    "precioMaximo": 50,
+    "precioFrecuente": 48
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Pimiento morrón",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 46,
+    "precioMaximo": 50,
+    "precioFrecuente": 48
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Pimiento morrón",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 46,
+    "precioMaximo": 50,
+    "precioFrecuente": 48
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Poblano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 43,
+    "precioMaximo": 47,
+    "precioFrecuente": 45
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Poblano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 43,
+    "precioMaximo": 47,
+    "precioFrecuente": 45
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Poblano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 43,
+    "precioMaximo": 47,
+    "precioFrecuente": 45
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Poblano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 43,
+    "precioMaximo": 47,
+    "precioFrecuente": 45
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Poblano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 43,
+    "precioMaximo": 47,
+    "precioFrecuente": 45
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Serrano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Serrano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Serrano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Serrano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Serrano",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 26,
+    "precioMaximo": 30,
+    "precioFrecuente": 28
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Ejote",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Jalisco",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Ejote",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Jalisco",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Ejote",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Jalisco",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Ejote",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Jalisco",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Ejote",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Jalisco",
+    "precioMinimo": 33,
+    "precioMaximo": 37,
+    "precioFrecuente": 35
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Elote",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 5,
+    "precioMaximo": 9,
+    "precioFrecuente": 7
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Elote",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 5,
+    "precioMaximo": 9,
+    "precioFrecuente": 7
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Elote",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 5,
+    "precioMaximo": 9,
+    "precioFrecuente": 7
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Elote",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 5,
+    "precioMaximo": 9,
+    "precioFrecuente": 7
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Elote",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 5,
+    "precioMaximo": 9,
+    "precioFrecuente": 7
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Jícama",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 14,
+    "precioMaximo": 18,
+    "precioFrecuente": 16
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Jícama",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 14,
+    "precioMaximo": 18,
+    "precioFrecuente": 16
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Jícama",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 14,
+    "precioMaximo": 18,
+    "precioFrecuente": 16
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Jícama",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 14,
+    "precioMaximo": 18,
+    "precioFrecuente": 16
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Jícama",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guanajuato",
+    "precioMinimo": 14,
+    "precioMaximo": 18,
+    "precioFrecuente": 16
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Lechuga Orejona sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Lechuga Orejona sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Lechuga Orejona sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Lechuga Orejona sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Lechuga Orejona sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 8,
+    "precioMaximo": 12,
+    "precioFrecuente": 10
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Lechuga Romanita sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 6,
+    "precioMaximo": 10,
+    "precioFrecuente": 8
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Lechuga Romanita sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 6,
+    "precioMaximo": 10,
+    "precioFrecuente": 8
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Lechuga Romanita sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 6,
+    "precioMaximo": 10,
+    "precioFrecuente": 8
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Lechuga Romanita sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 6,
+    "precioMaximo": 10,
+    "precioFrecuente": 8
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Lechuga Romanita sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Pieza",
+    "origen": "Aguascalientes",
+    "precioMinimo": 6,
+    "precioMaximo": 10,
+    "precioFrecuente": 8
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Melón Cantaloupe sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guerrero",
+    "precioMinimo": 15,
+    "precioMaximo": 19,
+    "precioFrecuente": 17
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Melón Cantaloupe sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Coahuila",
+    "precioMinimo": 14,
+    "precioMaximo": 19,
+    "precioFrecuente": 17
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Melón Cantaloupe sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Coahuila",
+    "precioMinimo": 14,
+    "precioMaximo": 19,
+    "precioFrecuente": 17
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Melón Cantaloupe sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Coahuila",
+    "precioMinimo": 14,
+    "precioMaximo": 19,
+    "precioFrecuente": 17
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Melón Cantaloupe sin clasificación",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guerrero",
+    "precioMinimo": 15,
+    "precioMaximo": 19,
+    "precioFrecuente": 17
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Nopal grande",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Baja California",
+    "precioMinimo": 398,
+    "precioMaximo": 402,
+    "precioFrecuente": 400
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Nopal grande",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 398,
+    "precioMaximo": 405,
+    "precioFrecuente": 400
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Nopal grande",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 398,
+    "precioMaximo": 405,
+    "precioFrecuente": 400
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Nopal grande",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Aguascalientes",
+    "precioMinimo": 398,
+    "precioMaximo": 405,
+    "precioFrecuente": 400
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Nopal grande",
+    "calidad": "Primera",
+    "presentacion": "Caja de 25 kg.",
+    "origen": "Baja California",
+    "precioMinimo": 398,
+    "precioMaximo": 402,
+    "precioFrecuente": 400
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Papa Alpha",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "México",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Papa Alpha",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Distrito Federal",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Papa Alpha",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Distrito Federal",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Papa Alpha",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Distrito Federal",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Papa Alpha",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "México",
+    "precioMinimo": 23,
+    "precioMaximo": 27,
+    "precioFrecuente": 25
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Pepino",
+    "calidad": "Primera",
+    "presentacion": "Caja de 24 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Pepino",
+    "calidad": "Primera",
+    "presentacion": "Caja de 24 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Pepino",
+    "calidad": "Primera",
+    "presentacion": "Caja de 24 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Pepino",
+    "calidad": "Primera",
+    "presentacion": "Caja de 24 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Pepino",
+    "calidad": "Primera",
+    "presentacion": "Caja de 24 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 278,
+    "precioMaximo": 282,
+    "precioFrecuente": 280
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Sandía Sangría",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guerrero",
+    "precioMinimo": 11,
+    "precioMaximo": 15,
+    "precioFrecuente": 13
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Sandía Sangría",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guerrero",
+    "precioMinimo": 11,
+    "precioMaximo": 15,
+    "precioFrecuente": 13
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Sandía Sangría",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guerrero",
+    "precioMinimo": 11,
+    "precioMaximo": 15,
+    "precioFrecuente": 13
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Sandía Sangría",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guerrero",
+    "precioMinimo": 11,
+    "precioMaximo": 15,
+    "precioFrecuente": 13
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Sandía Sangría",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Guerrero",
+    "precioMinimo": 11,
+    "precioMaximo": 15,
+    "precioFrecuente": 13
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Tomate Bola",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Tomate Bola",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Tomate Bola",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Tomate Bola",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Tomate Bola",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 998,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 948,
+    "precioMaximo": 952,
+    "precioFrecuente": 950
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 32 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 1,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 948,
+    "precioMaximo": 952,
+    "precioFrecuente": 950
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 32 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 1,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 948,
+    "precioMaximo": 952,
+    "precioFrecuente": 950
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 32 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 1,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 948,
+    "precioMaximo": 952,
+    "precioFrecuente": 950
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 32 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 1,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 14 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 948,
+    "precioMaximo": 952,
+    "precioFrecuente": 950
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Tomate Saladette",
+    "calidad": "Primera",
+    "presentacion": "Caja de 32 kg.",
+    "origen": "Sinaloa",
+    "precioMinimo": 1,
+    "precioMaximo": 1,
+    "precioFrecuente": 1
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Tomate Verde",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Tomate Verde",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Tomate Verde",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Tomate Verde",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Tomate Verde",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Sinaloa",
+    "precioMinimo": 13,
+    "precioMaximo": 17,
+    "precioFrecuente": 15
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Zanahoria leña",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 98,
+    "precioMaximo": 102,
+    "precioFrecuente": 100
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Zanahoria leña",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 98,
+    "precioMaximo": 102,
+    "precioFrecuente": 100
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Zanahoria leña",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 98,
+    "precioMaximo": 102,
+    "precioFrecuente": 100
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Zanahoria leña",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 98,
+    "precioMaximo": 102,
+    "precioFrecuente": 100
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Zanahoria leña",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 98,
+    "precioMaximo": 102,
+    "precioFrecuente": 100
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Zanahoria mediana",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 118,
+    "precioMaximo": 122,
+    "precioFrecuente": 120
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Zanahoria mediana",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 118,
+    "precioMaximo": 122,
+    "precioFrecuente": 120
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Zanahoria mediana",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 118,
+    "precioMaximo": 122,
+    "precioFrecuente": 120
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Zanahoria mediana",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 118,
+    "precioMaximo": 122,
+    "precioFrecuente": 120
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Zanahoria mediana",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 118,
+    "precioMaximo": 122,
+    "precioFrecuente": 120
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Zanahoria polvo",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 68,
+    "precioMaximo": 72,
+    "precioFrecuente": 70
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Zanahoria polvo",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 68,
+    "precioMaximo": 72,
+    "precioFrecuente": 70
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Zanahoria polvo",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 68,
+    "precioMaximo": 72,
+    "precioFrecuente": 70
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Zanahoria polvo",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 68,
+    "precioMaximo": 72,
+    "precioFrecuente": 70
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Zanahoria polvo",
+    "calidad": "Primera",
+    "presentacion": "Arpilla de 20 kg.",
+    "origen": "Zacatecas",
+    "precioMinimo": 68,
+    "precioMaximo": 72,
+    "precioFrecuente": 70
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile ancho",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile ancho",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile ancho",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile ancho",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile ancho",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 123,
+    "precioMaximo": 127,
+    "precioFrecuente": 125
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 178,
+    "precioMaximo": 182,
+    "precioFrecuente": 180
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 123,
+    "precioMaximo": 127,
+    "precioFrecuente": 125
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 178,
+    "precioMaximo": 182,
+    "precioFrecuente": 180
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 123,
+    "precioMaximo": 127,
+    "precioFrecuente": 125
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 178,
+    "precioMaximo": 182,
+    "precioFrecuente": 180
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 123,
+    "precioMaximo": 127,
+    "precioFrecuente": 125
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 178,
+    "precioMaximo": 182,
+    "precioFrecuente": 180
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Importación",
+    "precioMinimo": 123,
+    "precioMaximo": 127,
+    "precioFrecuente": 125
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile de Árbol seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Zacatecas",
+    "precioMinimo": 178,
+    "precioMaximo": 182,
+    "precioFrecuente": 180
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Guajillo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Guajillo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Guajillo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Guajillo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Guajillo",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Pasilla",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Pasilla",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Pasilla",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Pasilla",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Pasilla",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 138,
+    "precioMaximo": 142,
+    "precioFrecuente": 140
+  },
+  {
+    "fecha": "09/12/2026",
+    "producto": "Chile Puya seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 133,
+    "precioMaximo": 137,
+    "precioFrecuente": 135
+  },
+  {
+    "fecha": "10/12/2026",
+    "producto": "Chile Puya seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 133,
+    "precioMaximo": 137,
+    "precioFrecuente": 135
+  },
+  {
+    "fecha": "11/12/2026",
+    "producto": "Chile Puya seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 133,
+    "precioMaximo": 137,
+    "precioFrecuente": 135
+  },
+  {
+    "fecha": "14/12/2026",
+    "producto": "Chile Puya seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 133,
+    "precioMaximo": 137,
+    "precioFrecuente": 135
+  },
+  {
+    "fecha": "15/12/2026",
+    "producto": "Chile Puya seco",
+    "calidad": "Primera",
+    "presentacion": "Kilogramo",
+    "origen": "Aguascalientes",
+    "precioMinimo": 133,
+    "precioMaximo": 137,
+    "precioFrecuente": 135
   }
 ]
