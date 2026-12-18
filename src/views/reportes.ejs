@@ -455,55 +455,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (datosData.length) crearChart('graficaUtilidades',{type:'line',data:{labels:datosData.map(d=>d.producto||'Sin nombre'),datasets:[{label:'Ganancias ($)',data:datosData.map(d=>numero(d.ganancia)),borderColor:'#1f8a4c',backgroundColor:'rgba(31,138,76,.12)',borderWidth:3,fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false}});
   if (productosData.length) crearChart('graficaStock',{type:'bar',data:{labels:productosData.map(p=>p.nombre||p.producto||'Sin nombre'),datasets:[{label:'Stock disponible',data:productosData.map(p=>numero(p.stock??p.existencias)),backgroundColor:'#1f8a4c'}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
-
   if (mermasData.length) {
     const acc = new Map();
-    mermasData.forEach(m => { const p=texto(m.producto||m.nombre)||'Sin nombre'; acc.set(p,(acc.get(p)||0)+numero(m.cantidad)); });
-    crearChart('graficaMermas',{type:'bar',data:{labels:[...acc.keys()],datasets:[{label:'Cantidad en merma',data:[...acc.values()],backgroundColor:'#e74c3c'}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
-      if (document.getElementById('graficaFinanzasPatron')) {
-    const vVenta = numero(finanzasData.totalVenta);
+    mermasData.forEach(m => {
+      const p = texto(m.producto || m.nombre) || 'Sin nombre';
+      acc.set(p, (acc.get(p) || 0) + numero(m.cantidad));
+    });
+    crearChart('graficaMermas', {
+      type: 'bar',
+      data: {
+        labels: [...acc.keys()],
+        datasets: [{ label: 'Cantidad en merma', data: [...acc.values()], backgroundColor: '#e74c3c' }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+    });
+  }
+
+  if (document.getElementById('graficaFinanzasPatron')) {
     const vCosto = numero(finanzasData.totalCosto);
     const vMermas = numero(finanzasData.totalMermas);
     const vGastos = numero(finanzasData.totalGastos);
     const vNeta = numero(finanzasData.gananciaNeta);
 
-    let labels = [];
-    let values = [];
-    let colors = [];
-
-    if (vNeta >= 0) {
-      labels = ['Costo mercancía', 'Mermas', 'Gastos', 'Ganancia neta'];
-      values = [vCosto, vMermas, vGastos, vNeta];
-      colors = ['#0d6efd', '#dc3545', '#fd7e14', '#198754'];
-    } else {
-      labels = ['Costo mercancía', 'Mermas', 'Gastos'];
-      values = [vCosto, vMermas, vGastos];
-      colors = ['#0d6efd', '#dc3545', '#fd7e14'];
-    }
+    const labels = vNeta >= 0
+      ? ['Costo mercancía', 'Mermas', 'Gastos', 'Ganancia neta']
+      : ['Costo mercancía', 'Mermas', 'Gastos'];
+    const values = vNeta >= 0
+      ? [vCosto, vMermas, vGastos, vNeta]
+      : [vCosto, vMermas, vGastos];
+    const colors = vNeta >= 0
+      ? ['#0d6efd', '#dc3545', '#fd7e14', '#198754']
+      : ['#0d6efd', '#dc3545', '#fd7e14'];
 
     crearChart('graficaFinanzasPatron', {
       type: 'doughnut',
       data: {
-        labels: labels,
-        datasets: [{
-          data: values,
-          backgroundColor: colors,
-          borderColor: '#ffffff',
-          borderWidth: 2
-        }]
+        labels,
+        datasets: [{ data: values, backgroundColor: colors, borderColor: '#ffffff', borderWidth: 2 }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '62%',
         plugins: {
-          legend: {
-            position: 'bottom',
-            labels: { boxWidth: 12, font: { size: 11 } }
-          },
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
           tooltip: {
             callbacks: {
-              label: function (ctx) {
+              label(ctx) {
                 const val = Number(ctx.raw) || 0;
                 const total = values.reduce((a, b) => a + b, 0) || 1;
                 const pct = ((val / total) * 100).toFixed(1);
@@ -515,7 +513,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-  }
+
+
+
+  
 
   async function inicializarSniim() {
     const $ = (id) => document.getElementById(id);
@@ -589,6 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function render(){
       setAlerta(); const {datos,total}=resumir(); indicadores(datos); if(chart){chart.destroy();chart=null;}
       if(!datos.length){setAlerta('No hay registros para la combinación seleccionada.','warning');setEstado('Sin resultados','bg-warning text-dark');return;}
+      // aqui va la creacio de chart 
       const common={responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{type:'time',time:{unit:'day',tooltipFormat:'dd/MM/yyyy'},title:{display:true,text:'Fecha'}},y:{beginAtZero:false,title:{display:true,text:'Precio registrado'},ticks:{callback:v=>`$${Number(v).toFixed(2)}`}}}};
       if(tipo.value==='candlestick'){
         const velas=datos.map(d=>({x:d.x,o:d.freq,h:d.max,l:d.min,c:d.freq,min:d.min,max:d.max,freq:d.freq,cotizaciones:d.cotizaciones}));

@@ -329,7 +329,7 @@ exports.verReportes = async (req, res) => {
     const finDate = fin.toDate();
 
     const Product = getProductModel();
-    const productos = await Product.find();
+    const productos = await Product.find().sort({nombre:1});
 
     const ventasNormalizadas = await cargarVentasRango(inicioDate, finDate, null);
 
