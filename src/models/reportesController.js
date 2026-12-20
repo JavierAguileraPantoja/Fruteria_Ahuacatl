@@ -42,8 +42,8 @@ function obtenerRango(req, periodoForzado = null) {
       fin = moment().endOf("day");
       break;
     case "semana":
-      inicio = moment().startOf("week");
-      fin = moment().endOf("week");
+      inicio = moment().startOf("isoweek");
+      fin = moment().endOf("isoweek");
       break;
     case "mes":
       inicio = moment().startOf("month");
