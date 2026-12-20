@@ -167,8 +167,7 @@
 
           <div class="table-responsive">
 
-            <table
-              class="table table-hover">
+            <table id="tablaSolicitudes" class="table table-hover">
 
               <thead>
 
@@ -198,7 +197,7 @@
 
                     <tr>
 
-                          <td>
+                          <td data-order="<%= s.createdAt ? new Date(s.createdAt).getTime() : 0 %>">
                               <%= new Date(s.createdAt).toLocaleDateString() %>
                           </td>
 
@@ -434,5 +433,20 @@
   </div>
 
 </div>
+
+<script>
+  $(document).ready(function () {
+    const $tabla = $("#tablaSolicitudes");
+    if (!$tabla.length || typeof $.fn.DataTable === "undefined") return;
+
+    if ($.fn.DataTable.isDataTable($tabla)) {
+      $tabla.DataTable().order([[0, "desc"]]).draw();
+    } else {
+      $tabla.DataTable({
+        order: [[0, "desc"]]
+      });
+    }
+  });
+</script>
 
 <%- include('layout/footer') %>
