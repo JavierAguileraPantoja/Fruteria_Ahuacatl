@@ -46,7 +46,12 @@ passport.deserializeUser(async (email, done) => {
       } catch {}
     }
 
-    return done(null, user || null);
+    if (!user || user.activo === false) {
+      return done(null, false);
+    }
+
+    return done(null, user);
+
 
   } catch (err) {
     console.error("❌ Error en deserializeUser:", err);
@@ -110,6 +115,13 @@ passport.use(
 
         if (!user)
           return done(null, false, req.flash('signinMessage', 'Usuario no encontrado.'));
+
+        if (!user)
+          return done(null, false, req.flash('signinMessage', 'Usuario no encontrado.'));
+
+        if (user.activo === false)
+          return done(null, false, req.flash('signinMessage', 'Tu cuenta está desactivada.'));
+
 
         const isMatch = await user.comparePassword(password);
         if (!isMatch)

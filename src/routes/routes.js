@@ -204,27 +204,48 @@ router.get("/edit/:id", isAdmin, async (req, res) => {
   }
 });
 
+
+
 router.post("/update/:id", isAdmin, upload, async (req, res) => {
   try {
     const User = getUserModel();
     const id = req.params.id;
-    const new_image = req.file ? req.file.path : req.body.old_image;
+    const actual = await User.findById(id);
 
-    if (req.file && req.body.old_image) {
+    if (!actual) {
+      req.session.message = {
+        type: "danger",
+        message: "Usuario no encontrado."
+      };
+      return res.redirect("/users_list");
+    }
+
+    const oldImage = req.body.old_image || actual.image;
+    const newImage = req.file ? req.file.path : oldImage;
+
+    if (req.file && oldImage && !oldImage.startsWith("http") && oldImage !== "default.png") {
       try {
-        fs.unlinkSync(
-          path.join(__dirname, "..", "Uploads", req.body.old_image)
-        );
+        fs.unlinkSync(path.join(__dirname, "..", "Uploads", oldImage));
       } catch {}
     }
 
-    await User.findByIdAndUpdate(id, {
+    const updateData = {
       name: req.body.name,
       email: req.body.email,
       phone: req.body.phone,
-      image: new_image,
-      role: req.body.role
-    });
+      image: newImage,
+      role: req.body.role || actual.role
+    };
+
+    const rawPassword = Array.isArray(req.body.password)
+      ? req.body.password.find((v) => typeof v === "string" && v.trim() !== "")
+      : req.body.password;
+
+    if (rawPassword && rawPassword.trim() !== "") {
+      updateData.password = await User.encryptPassword(rawPassword.trim());
+    }
+
+    await User.findByIdAndUpdate(id, updateData);
 
     req.session.message = {
       type: "success",
@@ -233,7 +254,11 @@ router.post("/update/:id", isAdmin, upload, async (req, res) => {
 
     res.redirect("/users_list");
   } catch (err) {
-    console.log(err);
+    console.error("❌ Error actualizando usuario:", err);
+    req.session.message = {
+      type: "danger",
+      message: "No se pudo actualizar el usuario."
+    };
     res.redirect("/users_list");
   }
 });

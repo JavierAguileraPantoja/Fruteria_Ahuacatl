@@ -1,38 +1,102 @@
 <%- include('layout/header') %>
 
+<%
+  const rolesDisponibles = ["administrador", "dueno", "vendedor", "bodeguero", "cleaner"];
+  const imgSrc = !user.image || user.image === "default.png"
+    ? "/Uploads/default.png"
+    : (user.image.startsWith("http") ? user.image : "/Uploads/" + user.image);
+%>
+
 <div class="container">
     <div class="row">
         <div class="col-lg-6 mx-auto mt-4">
             <div class="card shadow">
                 <div class="card-header bg-success">
-                    <h5 class="text-light">Editar Usuario (<%= user.name %>)</h5>
+                    <h5 class="text-light mb-0">Editar Usuario (<%= user.name %>)</h5>
                 </div>
                 <div class="card-body p-4">
-                    <form action="/update/<%= user._id %>" method="post" id="add-form" enctype="multipart/form-data">
+                    <form action="/update/<%= user._id %>" method="post" id="edit-user-form" enctype="multipart/form-data">
                         <div class="mb-3">
-                            <label for="name">Nombre</label>
-                            <input type="text" name="name" class="form-control form-control-lg" value="<%= user.name %>" required/>
+                            <label for="password" class="form-label">Nueva contraseña (opcional)</label>
+                            <div class="input-group">
+                                <input
+                                    type="password"
+                                    name="password"
+                                    id="password"
+                                    class="form-control"
+                                    placeholder="Déjalo vacío para mantener la actual"
+                                    autocomplete="new-password"
+                                >
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="button"
+                                    id="togglePassword"
+                                    aria-label="Mostrar u ocultar contraseña"
+                                >
+                                    <i class="fa-solid fa-eye" id="iconoOjo"></i>
+                                </button>
+                            </div>
                         </div>
+
                         <div class="mb-3">
-                            <label for="email">E-mail</label>
-                            <input type="email" name="email" class="form-control form-control-lg" value="<%= user.email %>" required/>
+                            <label for="name" class="form-label">Nombre</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="form-control form-control-lg"
+                                value="<%= user.name %>"
+                                required
+                            />
                         </div>
+
                         <div class="mb-3">
-                            <label for="password">Contraseña</label>
-                            <input type="password" name="password" class="form-control form-control-lg" placeholder="Ingresa una Contraseña" required>
+                            <label for="email" class="form-label">E-mail</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-control form-control-lg"
+                                value="<%= user.email %>"
+                                required
+                            />
                         </div>
+
                         <div class="mb-3">
-                            <label for="phone">Telefóno</label>
-                            <input type="tel" name="phone" class="form-control form-control-lg" value="<%= user.phone %>" required/>
+                            <label for="phone" class="form-label">Teléfono</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                class="form-control form-control-lg"
+                                value="<%= user.phone %>"
+                                required
+                            />
                         </div>
+
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Rol</label>
+                            <select id="role" name="role" class="form-select form-select-lg" required>
+                                <% rolesDisponibles.forEach((rol) => { %>
+                                    <option value="<%= rol %>" <%= user.role === rol ? "selected" : "" %>>
+                                        <%= rol %>
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </div>
+
                         <div class="mb-3">
                             <label for="image" class="form-label">Selecciona Imagen</label>
-                            <input type="file" name="image" class="form-control form-control-lg"/>
-                            <img src="/<%= user.image %>" width="150" class="img-thumbnail mt-3">
+                            <input type="file" id="image" name="image" class="form-control form-control-lg" accept=".jpg,.jpeg,.png"/>
+                            <img src="<%= imgSrc %>" alt="Foto de <%= user.name %>" width="150" class="img-thumbnail mt-3">
                         </div>
+
                         <input type="hidden" name="old_image" value="<%= user.image %>">
+
                         <div class="mb-3">
-                            <input type="submit" name="submit" value="Modificar Usuario" class="btn btn-success btn-lg" />
+                            <button type="submit" class="btn btn-success btn-lg">
+                                Modificar Usuario
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -41,5 +105,19 @@
     </div>
 </div>
 
+<script>
+  const toggleBtn = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+  const iconoOjo = document.getElementById("iconoOjo");
+
+  if (toggleBtn && passwordInput && iconoOjo) {
+    toggleBtn.addEventListener("click", () => {
+      const esPassword = passwordInput.type === "password";
+      passwordInput.type = esPassword ? "text" : "password";
+      iconoOjo.classList.toggle("fa-eye", !esPassword);
+      iconoOjo.classList.toggle("fa-eye-slash", esPassword);
+    });
+  }
+</script>
 
 <%- include('layout/footer') %>
