@@ -5,15 +5,24 @@
   <title>Ticket de venta</title>
 
   <style>
+    * {
+    box-sizing: border-box;
+    }
+
     body {
-      font-family: "Courier New", monospace;
-      font-size: 13px;
+        font-family: "Courier New", monospace;
+        font-size: 11px;
+        margin: 0;
+        padding: 0;
     }
 
     .ticket {
-      width: 310px; /* ancho 80 mm */
-      margin: 0 auto;
+        width: 48mm;
+        max-width: 100%;
+        margin: 0 auto;
+        overflow-wrap: anywhere;
     }
+
 
     .center { text-align: center; }
     .right { text-align: right; }
