@@ -6,11 +6,37 @@
    <script src="https://cdn.datatables.net/v/bs5/dt-2.3.3/datatables.min.js" integrity="sha384-ojz3MK3bx1Hb+Bu7oACSEUC9lgGaVZwak7rlgV4yKmSv2BAcRldS4GUz7NqRuAnn" crossorigin="anonymous"></script>
    <!--Orden Tabla-->
    <script>
-      $(document).ready(function(){
-         $("table").DataTable({
-            order:[0,'desc']
+      $(document).ready(function () {
+         $("table").each(function () {
+            const tabla = $(this);
+
+            // Evitar inicializar una tabla dos veces
+            if ($.fn.DataTable.isDataTable(this)) {
+                  return;
+            }
+
+            // Identificar las columnas por su nombre
+            const encabezados = tabla.find("thead th").map(function () {
+                  return $(this).text().trim().toLowerCase();
+            }).get();
+
+            const columnaNombre = encabezados.indexOf("nombre");
+            const columnaFecha = encabezados.indexOf("fecha");
+
+            let orden = [];
+
+            if (columnaNombre !== -1) {
+                  // Productos y otras tablas con columna Nombre
+                  orden = [[columnaNombre, "asc"]];
+            } else if (columnaFecha !== -1) {
+                  // Registros con fecha: más recientes primero
+                  orden = [[columnaFecha, "desc"]];
+            }
+
+            tabla.DataTable({
+                  order: orden
+            });
          });
-           
       });
    </script>
 </body>
