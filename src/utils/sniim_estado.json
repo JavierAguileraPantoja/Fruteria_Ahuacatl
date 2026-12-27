@@ -1,10 +1,10 @@
 {
-  "ultimaFechaSNIIM": "2026-12-15",
-  "ultimaActualizacion": "2026-12-16T03:59:20.271Z",
-  "totalRegistros": 26097,
+  "ultimaFechaSNIIM": "2026-12-24",
+  "ultimaActualizacion": "2026-12-27T17:13:48.542Z",
+  "totalRegistros": 26524,
   "estado": "ok",
-  "ultimaEjecucionCompleta": "2026-12-16T03:59:20.271Z",
-  "registrosNuevosUltimaEjecucion": 26097,
+  "ultimaEjecucionCompleta": "2026-12-27T17:13:48.542Z",
+  "registrosNuevosUltimaEjecucion": 26524,
   "versionPipeline": "2.0",
   "pruebaSistema": true,
   "fechaPrueba": "2026-12-01T03:47:41.787Z"
