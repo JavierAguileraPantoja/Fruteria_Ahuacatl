@@ -2,30 +2,21 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ticket de venta</title>
 
   <style>
     * { box-sizing: border-box; }
 
-    @page {
-      size: 58mm auto;
-      margin: 0;
-    }
-
     html, body {
-      width: 58mm;
       margin: 0;
       padding: 0;
       font-family: "Courier New", monospace;
-      font-size: 10.5px;
       color: #000;
       background: #fff;
     }
 
     .ticket {
-      width: 45mm;
-      margin: 0;
-      padding: 1.5mm 2.5mm 6mm 1mm;
       overflow-wrap: anywhere;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -33,20 +24,19 @@
 
     .logo {
       display: block;
-      max-width: 34mm;
       height: auto;
-      margin: 0 auto 4px;
+      margin: 0 auto 6px;
     }
 
     .center { text-align: center; }
     .right { text-align: right; }
     .bold { font-weight: bold; }
     .nowrap { white-space: nowrap; }
-    .line { border-top: 1px dashed #000; margin: 4px 0; }
+    .line { border-top: 1px dashed #000; margin: 6px 0; }
 
-    p { margin: 2px 0; overflow-wrap: anywhere; }
+    p { margin: 3px 0; overflow-wrap: anywhere; }
 
-    .item { margin-bottom: 4px; }
+    .item { margin-bottom: 6px; }
     .item-nombre {
       font-weight: bold;
       overflow-wrap: anywhere;
@@ -55,18 +45,22 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 4px;
-      padding-right: 1mm;
-      font-size: 10px;
+      gap: 8px;
     }
 
     .total-row {
       display: flex;
       justify-content: space-between;
-      padding-right: 1mm;
-      font-size: 12px;
       font-weight: bold;
-      margin-top: 4px;
+      margin-top: 6px;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .boton-volver {
@@ -79,7 +73,7 @@
       font-weight: bold;
       border: 1px solid #3d8b41;
       transition: 0.2s ease;
-      margin-top: 10px;
+      cursor: pointer;
     }
 
     .boton-volver:hover {
@@ -87,9 +81,87 @@
       transform: scale(1.03);
     }
 
+    @media screen {
+      body {
+        min-height: 100vh;
+        padding: 16px 12px;
+        background: #f3f4f6;
+        font-size: clamp(13px, 1.8vw, 15px);
+      }
+
+      .ticket {
+        width: min(100%, 420px);
+        margin: 0 auto;
+        padding: 18px 16px 22px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .logo {
+        max-width: 140px;
+      }
+
+      .item-detalle {
+        font-size: 0.95em;
+      }
+
+      .total-row {
+        font-size: 1.2em;
+      }
+    }
+
+    @page {
+      size: 58mm auto;
+      margin: 0;
+    }
+
     @media print {
-      .logo { display: none !important; }
-      .no-print, #btnVolver, .boton-volver { display: none !important; }
+      html, body {
+        width: 58mm;
+        background: #fff;
+        font-size: 10.5px;
+      }
+
+      .ticket {
+        width: 45mm;
+        margin: 0;
+        padding: 1.5mm 2.5mm 6mm 1mm;
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .logo,
+      .no-print,
+      #btnVolver,
+      .boton-volver {
+        display: none !important;
+      }
+
+      .line {
+        margin: 4px 0;
+      }
+
+      p {
+        margin: 2px 0;
+      }
+
+      .item {
+        margin-bottom: 4px;
+      }
+
+      .item-detalle {
+        gap: 4px;
+        padding-right: 1mm;
+        font-size: 10px;
+      }
+
+      .total-row {
+        padding-right: 1mm;
+        font-size: 12px;
+        margin-top: 4px;
+      }
     }
   </style>
 </head>
@@ -139,9 +211,10 @@
       <span class="nowrap">$<%= Number(venta.total).toFixed(2) %></span>
     </div>
 
-    <div class="center" style="margin-top:6px;">¡Gracias por su compra!</div>
+    <div class="center" style="margin-top:8px;">¡Gracias por su compra!</div>
 
-    <div class="center no-print">
+    <div class="acciones no-print">
+      <button type="button" onclick="window.print()" class="boton-volver">Imprimir</button>
       <a id="btnVolver" href="/ventas" class="boton-volver">⟵ Volver</a>
     </div>
   </div>
