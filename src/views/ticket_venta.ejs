@@ -17,15 +17,15 @@
       margin: 0;
       padding: 0;
       font-family: "Courier New", monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #000;
       background: #fff;
     }
 
     .ticket {
-      width: 48mm;
-      margin: 0 auto;
-      padding: 2mm 0 6mm;
+      width: 45mm;
+      margin: 0;
+      padding: 1.5mm 2.5mm 6mm 1mm;
       overflow-wrap: anywhere;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -42,11 +42,11 @@
     .right { text-align: right; }
     .bold { font-weight: bold; }
     .nowrap { white-space: nowrap; }
-    .line { border-top: 1px dashed #000; margin: 5px 0; }
+    .line { border-top: 1px dashed #000; margin: 4px 0; }
 
     p { margin: 2px 0; overflow-wrap: anywhere; }
 
-    .item { margin-bottom: 5px; }
+    .item { margin-bottom: 4px; }
     .item-nombre {
       font-weight: bold;
       overflow-wrap: anywhere;
@@ -56,13 +56,15 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 4px;
+      padding-right: 1mm;
       font-size: 10px;
     }
 
     .total-row {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      padding-right: 1mm;
+      font-size: 12px;
       font-weight: bold;
       margin-top: 4px;
     }
@@ -91,7 +93,7 @@
     }
   </style>
 </head>
-<body>
+<body onload="window.print()">
 
   <div class="ticket">
     <img src="/Uploads/logo.png" alt="Logo Frutería Ahuacatl" class="logo">
@@ -140,7 +142,6 @@
     <div class="center" style="margin-top:6px;">¡Gracias por su compra!</div>
 
     <div class="center no-print">
-      <button type="button" onclick="window.print()" class="boton-volver" style="border:0;cursor:pointer;">Imprimir</button>
       <a id="btnVolver" href="/ventas" class="boton-volver">⟵ Volver</a>
     </div>
   </div>
