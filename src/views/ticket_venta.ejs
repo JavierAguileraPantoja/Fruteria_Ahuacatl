@@ -64,7 +64,19 @@
    <img src="/Uploads/logo.png" style="width:120px; margin-bottom:5px;">
   <div class="center bold">FRUTERÍA AHUACATL</div>
   <div class="center">Ticket de venta</div>
-  <div class="center"><%= venta.creadoEn.toLocaleString() %></div>
+  <div class="center">
+    <%= new Date(venta.creadoEn).toLocaleString("es-MX", {
+      timeZone: "America/Mexico_City",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }) %>
+  </div>
+
 
   <div class="line"></div>
 
