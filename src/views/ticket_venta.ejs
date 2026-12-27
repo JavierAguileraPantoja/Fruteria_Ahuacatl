@@ -5,43 +5,79 @@
   <title>Ticket de venta</title>
 
   <style>
-    * {
-    box-sizing: border-box;
+    * { box-sizing: border-box; }
+
+    @page {
+      size: 58mm auto;
+      margin: 0;
     }
 
-    body {
-        font-family: "Courier New", monospace;
-        font-size: 11px;
-        margin: 0;
-        padding: 0;
+    html, body {
+      width: 58mm;
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      color: #000;
+      background: #fff;
     }
 
     .ticket {
-        width: 48mm;
-        max-width: 100%;
-        margin: 0 auto;
-        overflow-wrap: anywhere;
+      width: 48mm;
+      margin: 0 auto;
+      padding: 2mm 0 6mm;
+      overflow-wrap: anywhere;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
+    .logo {
+      display: block;
+      max-width: 34mm;
+      height: auto;
+      margin: 0 auto 4px;
+    }
 
     .center { text-align: center; }
     .right { text-align: right; }
     .bold { font-weight: bold; }
+    .nowrap { white-space: nowrap; }
     .line { border-top: 1px dashed #000; margin: 5px 0; }
 
-    @media print {
-      #btnVolver { display: none; }
+    p { margin: 2px 0; overflow-wrap: anywhere; }
+
+    .item { margin-bottom: 5px; }
+    .item-nombre {
+      font-weight: bold;
+      overflow-wrap: anywhere;
     }
+    .item-detalle {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 10px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
     .boton-volver {
       display: inline-block;
       padding: 8px 14px;
       background: #4CAF50;
-      color: white !important;
+      color: #fff !important;
       text-decoration: none;
       border-radius: 6px;
       font-weight: bold;
       border: 1px solid #3d8b41;
       transition: 0.2s ease;
+      margin-top: 10px;
     }
 
     .boton-volver:hover {
@@ -50,78 +86,64 @@
     }
 
     @media print {
-      .boton-volver {
-        display: none !important;
-      }
+      .logo { display: none !important; }
+      .no-print, #btnVolver, .boton-volver { display: none !important; }
     }
-
   </style>
 </head>
+<body>
 
-<body onload="window.print()">
+  <div class="ticket">
+    <img src="/Uploads/logo.png" alt="Logo Frutería Ahuacatl" class="logo">
+    <div class="center bold">FRUTERÍA AHUACATL</div>
+    <div class="center">Ticket de venta</div>
+    <div class="center nowrap">
+      <%= new Date(venta.creadoEn).toLocaleString("es-MX", {
+        timeZone: "America/Mexico_City",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }) %>
+    </div>
 
-<div class="ticket">
-   <img src="/Uploads/logo.png" style="width:120px; margin-bottom:5px;">
-  <div class="center bold">FRUTERÍA AHUACATL</div>
-  <div class="center">Ticket de venta</div>
-  <div class="center">
-    <%= new Date(venta.creadoEn).toLocaleString("es-MX", {
-      timeZone: "America/Mexico_City",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    }) %>
+    <div class="line"></div>
+
+    <p><strong>Cliente:</strong> <%= venta.clienteNombre %> (<%= venta.tipoCliente %>)</p>
+    <% if (venta.clienteTelefono) { %>
+      <p><strong>Tel:</strong> <span class="nowrap"><%= venta.clienteTelefono %></span></p>
+    <% } %>
+    <p><strong>Vendedor:</strong> <%= venta.creadoPor || "Sistema" %></p>
+
+    <div class="line"></div>
+
+    <% venta.items.forEach(i => { %>
+      <div class="item">
+        <div class="item-nombre"><%= i.nombre %></div>
+        <div class="item-detalle">
+          <span class="nowrap"><%= Number(i.cantidad).toFixed(2) %> x $<%= Number(i.precioUnitario).toFixed(2) %></span>
+          <span class="nowrap bold">$<%= Number(i.subtotal).toFixed(2) %></span>
+        </div>
+      </div>
+    <% }) %>
+
+    <div class="line"></div>
+
+    <div class="total-row">
+      <span>TOTAL:</span>
+      <span class="nowrap">$<%= Number(venta.total).toFixed(2) %></span>
+    </div>
+
+    <div class="center" style="margin-top:6px;">¡Gracias por su compra!</div>
+
+    <div class="center no-print">
+      <button type="button" onclick="window.print()" class="boton-volver" style="border:0;cursor:pointer;">Imprimir</button>
+      <a id="btnVolver" href="/ventas" class="boton-volver">⟵ Volver</a>
+    </div>
   </div>
-
-
-  <div class="line"></div>
-
-  <p><strong>Cliente:</strong> <%= venta.clienteNombre %> (<%= venta.tipoCliente %>)</p>
-  <% if (venta.clienteTelefono) { %>
-    <p><strong>Teléfono:</strong> <%= venta.clienteTelefono %></p>
-  <% } %>
-
- 
-  <p><strong>Vendedor:</strong> <%= venta.creadoPor || "Sistema" %></p>
-
-  <div class="line"></div>
-
-  <table style="width:100%;">
-    <thead>
-      <tr>
-        <th>Prod.</th>
-        <th class="right">Cant</th>
-        <th class="right">P.Unit</th>
-        <th class="right">Subt.</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <% venta.items.forEach(i => { %>
-        <tr>
-          <td><%= i.nombre %></td>
-          <td class="right"><%= i.cantidad.toFixed(2) %></td>
-          <td class="right">$<%= i.precioUnitario.toFixed(2) %></td>
-          <td class="right">$<%= i.subtotal.toFixed(2) %></td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
-
-  <div class="line"></div>
-
-  <h3 class="right">TOTAL: $ <%= venta.total.toFixed(2) %></h3>
-
-  <div class="center">¡Gracias por su compra!</div>
-
-  <div class="center no-print" style="margin-top:10px;">
-    <a id="btnVolver" href="/ventas" class="boton-volver">⟵ Volver</a>
-  </div>
-</div>
 
 </body>
 </html>
